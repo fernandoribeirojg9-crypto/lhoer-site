@@ -4,17 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>L'Hoèr Cafeteria | Atibaia</title>
-  <meta name="description" content="L'Hoèr Cafeteria em Atibaia. Sofisticada, aconchegante e brasileira. Cafés de especialidade com grãos de origem local, pães e doces feitos na casa. Rua Benedito Leite, 81, Vila Helena.">
+  <meta name="description" content="L'Hoèr Cafeteria em Atibaia. Cafés de especialidade, pães e doces feitos na casa. Rua Benedito Leite, 81, Vila Helena.">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cimento: #3a3d3a;
-      --cimento-escuro: #252826;
+      --cimento: #2c2f2d;
       --verde: #2f4a3a;
-      --verde-folha: #4f6f55;
       --bege: #d9c7a7;
       --branco: #ffffff;
-      --borda: rgba(255, 255, 255, 0.18);
     }
 
     * { box-sizing: border-box; }
@@ -26,11 +23,11 @@
       font-family: 'Outfit', system-ui, sans-serif;
       font-weight: 300;
       line-height: 1.7;
-      background: var(--cimento-escuro);
+      background: var(--cimento);
     }
 
-    h1, h2, h3, .serif {
-      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    h1, h2 {
+      font-family: 'Playfair Display', Georgia, serif;
       font-weight: 400;
       margin: 0;
     }
@@ -38,386 +35,152 @@
     a { color: inherit; }
 
     .container {
-      max-width: 1080px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    .eyebrow {
-      display: block;
-      font-size: 0.78rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--bege);
-      font-weight: 500;
-      margin-bottom: 14px;
-    }
-
-    /* Navegação */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(37, 40, 38, 0.85);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--borda);
-    }
-
-    nav .container {
+    .bloco {
+      min-height: 100vh;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      height: 66px;
+      padding: 100px 0;
     }
 
-    .nav-logo {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.5rem;
-      text-decoration: none;
-      letter-spacing: 0.5px;
-    }
+    .bloco-verde { background: var(--verde); }
 
-    .nav-links {
-      display: flex;
-      gap: 26px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-size: 0.92rem;
-      opacity: 0.85;
-      transition: opacity 0.2s, color 0.2s;
-    }
-
-    .nav-links a:hover { opacity: 1; color: var(--bege); }
-
-    /* Hero */
-    .hero {
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    /* Abertura */
+    .abertura {
       text-align: center;
-      background:
-        linear-gradient(180deg, rgba(47, 74, 58, 0.55) 0%, rgba(37, 40, 38, 0.95) 100%),
-        var(--cimento);
-      padding: 80px 0;
+      background: linear-gradient(180deg, var(--verde) 0%, var(--cimento) 100%);
     }
 
-    .hero h1 {
-      font-size: clamp(4.5rem, 15vw, 10rem);
+    .abertura h1 {
+      font-size: clamp(4.5rem, 15vw, 9rem);
       font-weight: 700;
       line-height: 1;
-      letter-spacing: -1px;
     }
 
-    .hero .frase {
+    .abertura .frase {
       font-style: italic;
-      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
       color: var(--bege);
-      margin: 22px 0 0;
+      margin-top: 20px;
     }
 
-    .hero .local {
-      margin-top: 34px;
-      font-size: 0.9rem;
-      letter-spacing: 2px;
+    .abertura .local {
+      margin-top: 40px;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      opacity: 0.8;
+      opacity: 0.75;
     }
 
-    /* Botões */
-    .btn {
-      display: inline-block;
-      padding: 14px 32px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.96rem;
-      transition: all 0.25s ease;
-      border: 1px solid var(--branco);
-    }
-
-    .btn-claro {
-      background: var(--branco);
-      color: var(--cimento-escuro);
-    }
-
-    .btn-claro:hover { background: var(--bege); border-color: var(--bege); transform: translateY(-2px); }
-
-    .btn-vazado:hover { background: var(--branco); color: var(--cimento-escuro); transform: translateY(-2px); }
-
-    /* Seções */
-    section { padding: 110px 0; }
-
-    .titulo-secao {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-
-    .titulo-secao h2 {
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.2;
-    }
-
-    /* Manifesto */
-    .manifesto {
-      background: var(--cimento);
+    /* Conceito */
+    .conceito {
       text-align: center;
     }
 
-    .manifesto blockquote {
-      max-width: 780px;
+    .conceito blockquote {
+      max-width: 720px;
       margin: 0 auto;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
       line-height: 1.4;
     }
 
-    .manifesto p {
-      max-width: 680px;
+    .conceito p {
+      max-width: 620px;
       margin: 28px auto 0;
-      font-size: 1.05rem;
-      opacity: 0.9;
+      opacity: 0.85;
     }
 
-    .assinatura {
-      display: block;
-      margin-top: 40px;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      color: var(--bege);
-      font-size: 1.25rem;
-    }
-
-    /* Três pilares */
-    .pilares {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .pilar {
-      border-top: 2px solid var(--bege);
-      padding: 36px 8px 0;
-    }
-
-    .pilar h3 {
-      font-size: 2rem;
-      margin-bottom: 14px;
-      color: var(--bege);
-    }
-
-    .pilar p {
-      margin: 0;
-      opacity: 0.9;
-    }
-
-    /* Sobre o café (com foto) */
+    /* Café (com foto de fundo) */
     .cafe {
-      position: relative;
       background:
-        linear-gradient(rgba(47, 74, 58, 0.82), rgba(37, 40, 38, 0.9)),
+        linear-gradient(rgba(44, 47, 45, 0.8), rgba(44, 47, 45, 0.9)),
         url('iStock-1135359711-1.jpg') center / cover no-repeat fixed;
-    }
-
-    .cafe-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
     }
 
     .cafe h2 {
       font-size: clamp(2rem, 4vw, 2.8rem);
-      line-height: 1.2;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .cafe p {
-      font-size: 1.08rem;
-      opacity: 0.92;
-      margin-bottom: 18px;
-    }
-
-    .lista-diferenciais {
-      list-style: none;
-      padding: 0;
-      margin: 26px 0 0;
-    }
-
-    .lista-diferenciais li {
-      padding: 14px 0;
-      border-top: 1px solid var(--borda);
-    }
-
-    .lista-diferenciais li:last-child { border-bottom: 1px solid var(--borda); }
-
-    .lista-diferenciais strong {
-      display: block;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 400;
-      font-size: 1.25rem;
-      color: var(--bege);
-    }
-
-    /* Cafés e pães */
-    .grade {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
-    }
-
-    .cartao {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--borda);
-      padding: 40px 30px;
-      transition: border-color 0.3s ease, transform 0.3s ease;
-    }
-
-    .cartao:hover {
-      border-color: var(--bege);
-      transform: translateY(-4px);
-    }
-
-    .cartao .numero {
-      display: block;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      color: var(--bege);
-      font-size: 1.05rem;
-      margin-bottom: 14px;
-    }
-
-    .cartao h3 {
-      font-size: 1.55rem;
-      margin-bottom: 12px;
-    }
-
-    .cartao p {
-      margin: 0;
-      opacity: 0.88;
-    }
-
-    /* Dia a dia */
-    .dia {
-      background: var(--verde);
-    }
-
-    .dois-momentos {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .momento {
-      padding: 46px 36px;
-      background: rgba(37, 40, 38, 0.35);
-      border: 1px solid var(--borda);
-    }
-
-    .momento .hora {
-      display: block;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.6rem;
-      color: var(--bege);
-      margin-bottom: 8px;
-    }
-
-    .momento h3 {
-      font-size: 1.6rem;
-      margin-bottom: 14px;
-    }
-
-    .momento p {
-      margin: 0;
+      max-width: 600px;
       opacity: 0.9;
+      margin: 0;
     }
 
-    /* Visite */
-    .visite {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .caixa {
-      border: 1px solid var(--borda);
-      padding: 44px 40px;
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .caixa h3 {
-      font-size: 1.9rem;
-      margin-bottom: 26px;
-    }
-
-    .linha-info {
-      display: flex;
-      gap: 18px;
-      margin-bottom: 20px;
-      font-size: 1.05rem;
-    }
-
-    .linha-info .rotulo {
-      color: var(--bege);
-      font-weight: 500;
-      min-width: 110px;
-    }
-
-    .caixa .btn { margin-top: 14px; }
-
-    .aviso-delivery {
-      margin-top: 18px;
-      font-size: 0.95rem;
-      opacity: 0.75;
-      font-style: italic;
-    }
-
-    /* Abertura */
-    .abertura {
-      background: var(--cimento);
+    /* Visita */
+    .visita {
       text-align: center;
     }
 
-    .abertura h2 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      margin-bottom: 18px;
+    .visita h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 40px;
     }
 
-    .abertura .data {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.4rem, 3vw, 1.9rem);
+    .dados {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .dados div {
+      border-top: 1px solid var(--bege);
+      padding-top: 18px;
+    }
+
+    .dados strong {
+      display: block;
+      font-weight: 500;
       color: var(--bege);
-      font-style: italic;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .dados span { font-size: 1.05rem; }
+
+    .botao {
+      display: inline-block;
+      margin-top: 44px;
+      padding: 14px 34px;
+      border: 1px solid var(--branco);
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .botao:hover {
+      background: var(--branco);
+      color: var(--cimento);
     }
 
     /* Instagram */
     .instagram {
       text-align: center;
-      background: var(--verde);
-      padding: 100px 0;
     }
 
     .instagram h2 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-size: clamp(2rem, 4.5vw, 3rem);
       margin-bottom: 16px;
     }
 
     .instagram p {
-      max-width: 560px;
-      margin: 0 auto 36px;
-      opacity: 0.9;
-      font-size: 1.1rem;
+      opacity: 0.85;
+      margin-bottom: 32px;
     }
 
     .handle {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       color: var(--bege);
       text-decoration: none;
       border-bottom: 1px solid var(--bege);
@@ -426,241 +189,89 @@
 
     /* Rodapé */
     footer {
-      background: var(--cimento-escuro);
-      border-top: 1px solid var(--borda);
-      padding: 60px 0 44px;
       text-align: center;
-      font-size: 0.95rem;
+      padding: 50px 0 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.9rem;
+      opacity: 0.8;
     }
 
     footer .marca {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.8rem;
+      font-size: 1.6rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      opacity: 1;
     }
 
-    footer p { margin: 6px 0; opacity: 0.85; }
-
-    footer a { text-decoration: none; border-bottom: 1px solid var(--bege); }
-
-    footer .direitos {
-      margin-top: 30px;
-      font-size: 0.8rem;
-      opacity: 0.55;
-    }
-
-    /* Responsivo */
-    @media (max-width: 860px) {
-      .cafe-grid, .visite, .dois-momentos { grid-template-columns: 1fr; gap: 40px; }
-      .pilares { grid-template-columns: 1fr; gap: 36px; }
-      .cafe { background-attachment: scroll; }
-      section { padding: 80px 0; }
-    }
+    footer p { margin: 4px 0; }
 
     @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .hero { min-height: 80vh; }
-      .caixa { padding: 32px 24px; }
-      .linha-info { flex-direction: column; gap: 4px; }
+      .bloco { min-height: auto; padding: 80px 0; }
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="container">
-      <a href="#inicio" class="nav-logo">L'Hoèr</a>
-      <ul class="nav-links">
-        <li><a href="#conceito">Conceito</a></li>
-        <li><a href="#cafe">Café</a></li>
-        <li><a href="#dia">Dia a dia</a></li>
-        <li><a href="#visite">Visite</a></li>
-        <li><a href="#instagram">Instagram</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <header id="inicio" class="hero">
+  <header class="bloco abertura" id="inicio">
     <div class="container">
       <h1>L'Hoèr</h1>
       <p class="frase">Le temps est maintenant.</p>
       <p class="local">Atibaia · Vila Helena</p>
-      <div style="margin-top: 40px;">
-        <a href="#visite" class="btn btn-claro">Como chegar</a>
-      </div>
     </div>
   </header>
 
-  <section id="conceito" class="manifesto">
+  <section class="bloco conceito">
     <div class="container">
-      <span class="eyebrow">Conceito</span>
       <blockquote>
         A vida não acontece quando tudo finalmente está pronto. Ela acontece enquanto estamos aqui.
       </blockquote>
       <p>
-        A L'Hoèr nasce de uma reflexão sobre o tempo e a maneira como escolhemos viver. Inspirada pela música
-        <em>Time</em>, do Pink Floyd, a casa parte de uma constatação simples: enquanto esperamos o momento perfeito,
-        o tempo continua passando. Aqui, a intenção é estar presente e reconhecer o valor do que escolhemos viver.
+        A L'Hoèr é um lugar para estar presente, respeitar o tempo das coisas e reconhecer o valor
+        daquilo que escolhemos viver.
       </p>
-      <span class="assinatura">O tempo é agora.</span>
     </div>
   </section>
 
-  <section>
+  <section class="bloco cafe">
     <div class="container">
-      <div class="titulo-secao">
-        <span class="eyebrow">Nosso nome</span>
-        <h2>Três pilares</h2>
-      </div>
-      <div class="pilares">
-        <div class="pilar">
-          <h3>Tempo</h3>
-          <p>A vida é finita. Saber quando esperar e quando agir é parte do que vivemos aqui.</p>
-        </div>
-        <div class="pilar">
-          <h3>Momento</h3>
-          <p>As pequenas experiências ganham sentido quando são vividas com atenção.</p>
-        </div>
-        <div class="pilar">
-          <h3>Fortuna</h3>
-          <p>Existe uma beleza particular na sorte de estar vivo, encontrar pessoas e compartilhar experiências.</p>
-        </div>
-      </div>
+      <h2>Café de especialidade e produção própria</h2>
+      <p>
+        Cafés selecionados pelo nosso time de baristas, todos de origem local. Na cozinha, tudo
+        é feito na casa, com paciência e cuidado em cada preparo.
+      </p>
     </div>
   </section>
 
-  <section id="cafe" class="cafe">
-    <div class="container cafe-grid">
-      <div>
-        <span class="eyebrow">Café e gastronomia</span>
-        <h2>Processos respeitados, do grão à xícara.</h2>
-        <p>
-          Nossa seleção de cafés é cuidadosamente escolhida pelo time de baristas. Todos os grãos são de origem local,
-          e conhecemos de perto cada um dos nossos produtores.
-        </p>
-        <p>
-          Na cozinha, tudo é feito na casa: 100% das nossas produções. Fermentações, maturações e preparos
-          pedem paciência, cuidado e precisão.
-        </p>
-        <ul class="lista-diferenciais">
-          <li><strong>Grãos de origem local</strong>Produtores conhecidos de perto.</li>
-          <li><strong>Produção 100% própria</strong>Tudo o que sai da cozinha é feito aqui.</li>
-          <li><strong>Ambiente agradável</strong>Luz natural, madeira, pedra e vegetação.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
+  <section class="bloco visita" id="visite">
     <div class="container">
-      <div class="titulo-secao">
-        <span class="eyebrow">O que você encontra</span>
-        <h2>Para o café da manhã e para a tarde</h2>
-      </div>
-      <div class="grade">
-        <div class="cartao">
-          <span class="numero">01</span>
-          <h3>Cafés de especialidade</h3>
-          <p>Uma seleção cuidadosa, preparada com atenção a cada extração.</p>
+      <h2>Visite a gente</h2>
+      <div class="dados">
+        <div>
+          <strong>Endereço</strong>
+          <span>Rua Benedito Leite, 81<br>Vila Helena, Atibaia</span>
         </div>
-        <div class="cartao">
-          <span class="numero">02</span>
-          <h3>Brunch</h3>
-          <p>Um café da manhã caprichado, para começar o dia com calma.</p>
+        <div>
+          <strong>Horário</strong>
+          <span>Das 8h às 18h</span>
         </div>
-        <div class="cartao">
-          <span class="numero">03</span>
-          <h3>Pães</h3>
-          <p>Pães feitos na casa, que acompanham qualquer pedido.</p>
+        <div>
+          <strong>Atendimento</strong>
+          <span>Retirada e consumo local<br>Delivery em breve</span>
         </div>
-        <div class="cartao">
-          <span class="numero">04</span>
-          <h3>Vitrine de doces</h3>
-          <p>Doces para o café da tarde, feitos para dividir ou guardar para você.</p>
+        <div>
+          <strong>Contato</strong>
+          <span>(11) X XXXX-XXXX<br><a href="mailto:contato@lhoer.com">contato@lhoer.com</a></span>
         </div>
       </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Rua+Benedito+Leite+81+Atibaia" target="_blank" rel="noopener" class="botao">Abrir no mapa</a>
     </div>
   </section>
 
-  <section id="dia" class="dia">
+  <section class="bloco bloco-verde instagram">
     <div class="container">
-      <div class="titulo-secao">
-        <span class="eyebrow">Dia a dia</span>
-        <h2>Dois momentos do dia</h2>
-      </div>
-      <div class="dois-momentos">
-        <div class="momento">
-          <span class="hora">8h às 12h</span>
-          <h3>A manhã</h3>
-          <p>Café de especialidade com salgados e pães quentinhos. O começo do dia pede calma, e a casa é perfeita para isso.</p>
-        </div>
-        <div class="momento">
-          <span class="hora">12h às 18h</span>
-          <h3>A tarde</h3>
-          <p>O café da tarde com a vitrine de doces. Uma pausa para conversar, trabalhar ou simplesmente desacelerar.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="visite">
-    <div class="container">
-      <div class="titulo-secao">
-        <span class="eyebrow">Visite a gente</span>
-        <h2>Nos encontre em Atibaia</h2>
-      </div>
-      <div class="visite">
-        <div class="caixa">
-          <h3>Onde e quando</h3>
-          <div class="linha-info">
-            <span class="rotulo">Endereço</span>
-            <span>Rua Benedito Leite, 81<br>Vila Helena, Atibaia</span>
-          </div>
-          <div class="linha-info">
-            <span class="rotulo">Horário</span>
-            <span>Das 8h às 18h</span>
-          </div>
-          <div class="linha-info">
-            <span class="rotulo">Atendimento</span>
-            <span>Retirada e consumo local</span>
-          </div>
-          <p class="aviso-delivery">Delivery em breve.</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Rua+Benedito+Leite+81+Atibaia" target="_blank" rel="noopener" class="btn btn-claro">Abrir no mapa</a>
-        </div>
-        <div class="caixa">
-          <h3>Fale com a gente</h3>
-          <div class="linha-info">
-            <span class="rotulo">WhatsApp</span>
-            <span>(11) X XXXX-XXXX</span>
-          </div>
-          <div class="linha-info">
-            <span class="rotulo">E-mail</span>
-            <a href="mailto:contato@lhoer.com">contato@lhoer.com</a>
-          </div>
-          <div class="linha-info">
-            <span class="rotulo">Instagram</span>
-            <a href="https://instagram.com/lhoer.81" target="_blank" rel="noopener">@lhoer.81</a>
-          </div>
-          <a href="https://instagram.com/lhoer.81" target="_blank" rel="noopener" class="btn btn-vazado">Mandar mensagem</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="abertura">
-    <div class="container">
-      <span class="eyebrow">Em breve</span>
-      <h2>A L'Hoèr abre as portas</h2>
-      <p class="data">Previsão de abertura: 1º de março de 2027</p>
-    </div>
-  </section>
-
-  <section id="instagram" class="instagram">
-    <div class="container">
-      <span class="eyebrow">Acompanhe</span>
-      <h2>Novidades e bastidores</h2>
-      <p>É no Instagram que mostramos o andamento da casa, as novidades e tudo o que está acontecendo na L'Hoèr.</p>
+      <h2>Acompanhe a casa</h2>
+      <p>Novidades e o andamento da L'Hoèr estão no Instagram.</p>
       <a href="https://instagram.com/lhoer.81" target="_blank" rel="noopener" class="handle">@lhoer.81</a>
     </div>
   </section>
@@ -668,10 +279,8 @@
   <footer>
     <div class="container">
       <p class="marca">L'Hoèr</p>
-      <p>L'Hoèr Cafeteria LTDA</p>
-      <p>Rua Benedito Leite, 81, Vila Helena, Atibaia</p>
-      <p>Contato: <a href="mailto:contato@lhoer.com">contato@lhoer.com</a></p>
-      <p class="direitos">© 2027 L'Hoèr Cafeteria. Todos os direitos reservados.</p>
+      <p>L'Hoèr Cafeteria LTDA · Rua Benedito Leite, 81, Atibaia</p>
+      <p>contato@lhoer.com</p>
     </div>
   </footer>
 
