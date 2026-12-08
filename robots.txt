@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://lhoer.com/sitemap.xml
+Sitemap: https://lhoer.com.br/sitemap.xml
