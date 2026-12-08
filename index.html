@@ -12,83 +12,103 @@
       --verde: #2f4a3a;
       --bege: #d9c7a7;
       --branco: #ffffff;
+      --foto: url('iStock-1135359711-1.jpg');
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
       color: var(--branco);
       font-family: 'Outfit', system-ui, sans-serif;
       font-weight: 300;
+      font-size: 1rem;
       line-height: 1.7;
-      background: var(--cimento);
+      background-color: var(--cimento);
+      background-image:
+        linear-gradient(rgba(44, 47, 45, 0.55), rgba(44, 47, 45, 0.7)),
+        var(--foto);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      overflow-wrap: break-word;
     }
 
     h1, h2 {
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 400;
       margin: 0;
+      line-height: 1.15;
     }
 
     a { color: inherit; }
 
     .container {
+      width: 100%;
       max-width: 960px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 clamp(20px, 5vw, 40px);
     }
 
     .bloco {
       min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       align-items: center;
-      padding: 100px 0;
+      padding: clamp(72px, 12vh, 120px) 0;
     }
 
-    .bloco-verde { background: var(--verde); }
+    .bloco-verde { background: rgba(47, 74, 58, 0.8); }
+
+    .eyebrow {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--bege);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
 
     /* Abertura */
     .abertura {
       text-align: center;
-      background:
-        linear-gradient(180deg, rgba(44, 47, 45, 0) 0%, rgba(44, 47, 45, 0.85) 100%),
-        url('iStock-1135359711-1.jpg') center / cover no-repeat;
+      background: linear-gradient(180deg, rgba(47, 74, 58, 0.45) 0%, rgba(44, 47, 45, 0) 100%);
     }
 
     .abertura h1 {
-      font-size: clamp(4.5rem, 15vw, 9rem);
+      font-size: clamp(3.8rem, 16vw, 9rem);
       font-weight: 700;
       line-height: 1;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
     }
 
     .abertura .frase {
       font-style: italic;
-      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      font-size: clamp(1.1rem, 3.5vw, 1.5rem);
       color: var(--bege);
-      margin-top: 20px;
+      margin: 20px 0 0;
     }
 
     .abertura .local {
-      margin-top: 40px;
-      font-size: 0.85rem;
+      margin: clamp(28px, 6vh, 40px) 0 0;
+      font-size: clamp(0.75rem, 2.5vw, 0.85rem);
       letter-spacing: 3px;
       text-transform: uppercase;
-      opacity: 0.75;
+      opacity: 0.8;
     }
 
     /* Conceito */
-    .conceito {
-      text-align: center;
-    }
+    .conceito { text-align: center; }
 
     .conceito blockquote {
       max-width: 720px;
       margin: 0 auto;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
-      line-height: 1.4;
+      font-size: clamp(1.5rem, 4vw, 2.3rem);
+      line-height: 1.35;
     }
 
     .conceito p {
@@ -97,45 +117,37 @@
       opacity: 0.85;
     }
 
-    /* Café (com foto de fundo) */
-      .cafe {
-      background:
-        linear-gradient(rgba(44, 47, 45, 0.3), rgba(44, 47, 45, 0.5)),
-        url('iStock-1135359711-1.jpg') center / cover no-repeat fixed;
-    }
-
-    .cafe h2, .cafe p {
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
-    }
-    }
+    /* Café */
+    .cafe { background: none; }
 
     .cafe h2 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
       margin-bottom: 20px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
     }
 
     .cafe p {
       max-width: 600px;
-      opacity: 0.9;
+      opacity: 0.95;
       margin: 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
     }
 
     /* Visita */
-    .visita {
-      text-align: center;
-    }
+    .visita { text-align: center; }
 
     .visita h2 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      margin-bottom: 40px;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      margin-bottom: clamp(28px, 5vh, 40px);
     }
 
     .dados {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 32px;
+      gap: clamp(24px, 4vw, 32px);
       max-width: 800px;
       margin: 0 auto;
+      text-align: left;
     }
 
     .dados div {
@@ -147,36 +159,40 @@
       display: block;
       font-weight: 500;
       color: var(--bege);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       margin-bottom: 8px;
     }
 
-    .dados span { font-size: 1.05rem; }
+    .dados span {
+      font-size: 1.05rem;
+      word-break: break-word;
+    }
 
     .botao {
       display: inline-block;
       margin-top: 44px;
+      min-height: 48px;
       padding: 14px 34px;
       border: 1px solid var(--branco);
       border-radius: 999px;
       text-decoration: none;
+      line-height: 18px;
       transition: all 0.25s ease;
     }
 
-    .botao:hover {
+    .botao:hover,
+    .botao:active {
       background: var(--branco);
       color: var(--cimento);
     }
 
     /* Instagram */
-    .instagram {
-      text-align: center;
-    }
+    .instagram { text-align: center; }
 
     .instagram h2 {
-      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-size: clamp(1.9rem, 5vw, 3rem);
       margin-bottom: 16px;
     }
 
@@ -186,12 +202,13 @@
     }
 
     .handle {
+      display: inline-block;
+      padding: 8px 0;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.6rem;
+      font-size: clamp(1.3rem, 4vw, 1.6rem);
       color: var(--bege);
       text-decoration: none;
       border-bottom: 1px solid var(--bege);
-      padding-bottom: 4px;
     }
 
     /* Rodapé */
@@ -201,6 +218,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.15);
       font-size: 0.9rem;
       opacity: 0.8;
+      background: rgba(44, 47, 45, 0.85);
     }
 
     footer .marca {
@@ -211,10 +229,18 @@
       opacity: 1;
     }
 
-    footer p { margin: 4px 0; }
+    footer p {
+      margin: 4px 0;
+      word-break: break-word;
+    }
 
+    /* Celular */
     @media (max-width: 680px) {
+      body { background-attachment: scroll; }
       .bloco { min-height: auto; padding: 80px 0; }
+      .abertura { min-height: 100svh; }
+      .dados { grid-template-columns: 1fr; gap: 24px; }
+      .botao { display: block; width: 100%; text-align: center; margin-top: 36px; }
     }
   </style>
 </head>
