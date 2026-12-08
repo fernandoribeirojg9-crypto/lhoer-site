@@ -1,324 +1,268 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>L'Hoèr Cafeteria | Atibaia</title>
-  <meta name="description" content="L'Hoèr Cafeteria em Atibaia. Cafés de especialidade, pães e doces feitos na casa. Rua Benedito Leite, 81, Vila Helena.">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --cimento: #2c2f2d;
-      --verde: #2f4a3a;
-      --bege: #d9c7a7;
-      --branco: #ffffff;
-      --foto: url('iStock-1135359711-1.jpg');
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
-    body {
-      margin: 0;
-      color: var(--branco);
-      font-family: 'Outfit', system-ui, sans-serif;
-      font-weight: 300;
-      font-size: 1rem;
-      line-height: 1.7;
-      background-color: var(--cimento);
-      background-image:
-        linear-gradient(rgba(44, 47, 45, 0.55), rgba(44, 47, 45, 0.7)),
-        var(--foto);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      overflow-wrap: break-word;
-    }
-
-    h1, h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 400;
-      margin: 0;
-      line-height: 1.15;
-    }
-
-    a { color: inherit; }
-
-    .container {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 clamp(20px, 5vw, 40px);
-    }
-
-    .bloco {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      padding: clamp(72px, 12vh, 120px) 0;
-    }
-
-    .bloco-verde { background: rgba(47, 74, 58, 0.8); }
-
-    .eyebrow {
-      display: block;
-      font-size: 0.75rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--bege);
-      font-weight: 500;
-      margin-bottom: 14px;
-    }
-
-    /* Abertura */
-    .abertura {
-      text-align: center;
-      background: linear-gradient(180deg, rgba(47, 74, 58, 0.45) 0%, rgba(44, 47, 45, 0) 100%);
-    }
-
-    .abertura h1 {
-      font-size: clamp(3.8rem, 16vw, 9rem);
-      font-weight: 700;
-      line-height: 1;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
-    }
-
-    .abertura .frase {
-      font-style: italic;
-      font-size: clamp(1.1rem, 3.5vw, 1.5rem);
-      color: var(--bege);
-      margin: 20px 0 0;
-    }
-
-    .abertura .local {
-      margin: clamp(28px, 6vh, 40px) 0 0;
-      font-size: clamp(0.75rem, 2.5vw, 0.85rem);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      opacity: 0.8;
-    }
-
-    /* Conceito */
-   .conceito {
-      text-align: center;
-      background: rgba(44, 47, 45, 0.92);
-    }
-
-    .conceito blockquote {
-      max-width: 720px;
-      margin: 0 auto;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.5rem, 4vw, 2.3rem);
-      line-height: 1.35;
-    }
-
-    .conceito p {
-      max-width: 620px;
-      margin: 28px auto 0;
-      opacity: 0.85;
-    }
-
-    /* Café */
-    .cafe { background: none; }
-
-    .cafe h2 {
-      font-size: clamp(1.9rem, 5vw, 2.8rem);
-      margin-bottom: 20px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
-    }
-
-    .cafe p {
-      max-width: 600px;
-      opacity: 0.95;
-      margin: 0;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
-    }
-
-    /* Visita */
-    .visita { text-align: center; }
-
-    .visita h2 {
-      font-size: clamp(1.9rem, 5vw, 2.8rem);
-      margin-bottom: clamp(28px, 5vh, 40px);
-    }
-
-    .dados {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: clamp(24px, 4vw, 32px);
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: left;
-    }
-
-    .dados div {
-      border-top: 1px solid var(--bege);
-      padding-top: 18px;
-    }
-
-    .dados strong {
-      display: block;
-      font-weight: 500;
-      color: var(--bege);
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .dados span {
-      font-size: 1.05rem;
-      word-break: break-word;
-    }
-
-    .botao {
-      display: inline-block;
-      margin-top: 44px;
-      min-height: 48px;
-      padding: 14px 34px;
-      border: 1px solid var(--branco);
-      border-radius: 999px;
-      text-decoration: none;
-      line-height: 18px;
-      transition: all 0.25s ease;
-    }
-
-    .botao:hover,
-    .botao:active {
-      background: var(--branco);
-      color: var(--cimento);
-    }
-
-    /* Instagram */
-    .instagram { text-align: center; }
-
-    .instagram h2 {
-      font-size: clamp(1.9rem, 5vw, 3rem);
-      margin-bottom: 16px;
-    }
-
-    .instagram p {
-      opacity: 0.85;
-      margin-bottom: 32px;
-    }
-
-    .handle {
-      display: inline-block;
-      padding: 8px 0;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.3rem, 4vw, 1.6rem);
-      color: var(--bege);
-      text-decoration: none;
-      border-bottom: 1px solid var(--bege);
-    }
-
-    /* Rodapé */
-    footer {
-      text-align: center;
-      padding: 50px 0 40px;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-      font-size: 0.9rem;
-      opacity: 0.8;
-      background: rgba(44, 47, 45, 0.85);
-    }
-
-    footer .marca {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      opacity: 1;
-    }
-
-    footer p {
-      margin: 4px 0;
-      word-break: break-word;
-    }
-
-    /* Celular */
-    @media (max-width: 680px) {
-      body { background-attachment: scroll; }
-      .bloco { min-height: auto; padding: 80px 0; }
-      .abertura { min-height: 100svh; }
-      .dados { grid-template-columns: 1fr; gap: 24px; }
-      .botao { display: block; width: 100%; text-align: center; margin-top: 36px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L’Hoèr · Café e gastronomia em Atibaia</title>
+  <meta name="description" content="Café e gastronomia contemporânea em Atibaia. Quarta a domingo, das 8h às 18h. Alameda Professor Lucas Nogueira Garcez, 81.">
+  <link rel="canonical" href="https://lhoer.com/">
+  <meta name="theme-color" content="#343C32">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="L’Hoèr">
+  <meta property="og:title" content="L’Hoèr · Café e gastronomia em Atibaia">
+  <meta property="og:description" content="Gastronomia, café especial e bons encontros em um ambiente pensado para receber.">
+  <meta property="og:url" content="https://lhoer.com/">
+  <meta property="og:image" content="https://lhoer.com/img/fachada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "L’Hoèr",
+    "url": "https://lhoer.com/",
+    "image": "https://lhoer.com/img/fachada.jpg",
+    "email": "contato@lhoer.com",
+    "slogan": "Le temps est maintenant.",
+    "servesCuisine": "Gastronomia contemporânea",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Alameda Professor Lucas Nogueira Garcez, 81",
+      "addressLocality": "Atibaia",
+      "addressRegion": "SP",
+      "postalCode": "12941-650",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    }],
+    "sameAs": ["https://www.instagram.com/lhoer.81/"]
+  }
+  </script>
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="bloco abertura" id="inicio">
-    <div class="container">
-      <h1>L'Hoèr</h1>
-      <p class="frase">Le temps est maintenant.</p>
-      <p class="local">Atibaia · Vila Helena</p>
+  <!-- Faixa de inauguração: só aparece até o dia da inauguração -->
+  <div class="faixa" data-fases="pre">
+    <p>Inauguração em 1º de fevereiro · <span data-faltam>Em breve</span> · <a href="#inauguracao">Inscreva-se</a></p>
+  </div>
+  <div class="faixa" data-fases="dia">
+    <p>Inauguração hoje. Esperamos você.</p>
+  </div>
+
+  <header class="topo">
+    <div class="wrap topo-in">
+      <a class="marca" href="#inicio" aria-label="L’Hoèr, início">L’Hoèr</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#inauguracao" data-fases="pre dia">Inauguração</a>
+        <a href="#casa">A casa</a>
+        <a href="#locacao">Locação</a>
+        <a href="#visite">Visite</a>
+      </nav>
+      <a class="btn btn-linha btn-pequeno" href="cardapio">Cardápio</a>
     </div>
   </header>
 
-  <section class="bloco conceito">
-    <div class="container">
-      <blockquote>
-        A vida não acontece quando tudo finalmente está pronto. Ela acontece enquanto estamos aqui.
-      </blockquote>
-      <p>
-        A L'Hoèr é um lugar para estar presente, respeitar o tempo das coisas e reconhecer o valor
-        daquilo que escolhemos viver.
-      </p>
-    </div>
-  </section>
-
-  <section class="bloco cafe">
-    <div class="container">
-      <h2>Café de especialidade e produção própria</h2>
-      <p>
-        Cafés selecionados pelo nosso time de baristas, todos de origem local. Na cozinha, tudo
-        é feito na casa, com paciência e cuidado em cada preparo.
-      </p>
-    </div>
-  </section>
-
-  <section class="bloco visita" id="visite">
-    <div class="container">
-      <h2>Visite a gente</h2>
-      <div class="dados">
-        <div>
-          <strong>Endereço</strong>
-          <span>Rua Benedito Leite, 81<br>Vila Helena, Atibaia</span>
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <img class="hero-img" src="img/fachada.jpg" alt="Fachada da L’Hoèr: casa de concreto com esquadrias pretas, trepadeiras e jardim tropical." width="1400" height="1050" fetchpriority="high">
+      <div class="hero-veu"></div>
+      <div class="wrap hero-in">
+        <h1 class="hero-marca">L’Hoèr</h1>
+        <p class="hero-linha">Café e gastronomia contemporânea em Atibaia.</p>
+        <div data-fases="pre">
+          <p class="hero-info">Inauguração em 1º de fevereiro.</p>
+          <div class="acoes">
+            <a class="btn btn-claro" href="#inauguracao">Participar da inauguração</a>
+            <a class="btn btn-linha-claro" href="cardapio">Cardápio</a>
+          </div>
         </div>
-        <div>
-          <strong>Horário</strong>
-          <span>Das 8h às 18h</span>
+        <div data-fases="dia">
+          <p class="hero-info">Inauguração hoje.</p>
+          <div class="acoes">
+            <a class="btn btn-claro" href="#visite">Como chegar</a>
+            <a class="btn btn-linha-claro" href="cardapio">Cardápio</a>
+          </div>
         </div>
-        <div>
-          <strong>Atendimento</strong>
-          <span>Retirada e consumo local<br>Delivery em breve</span>
-        </div>
-        <div>
-          <strong>Contato</strong>
-          <span>(11) X XXXX-XXXX<br><a href="mailto:contato@lhoer.com">contato@lhoer.com</a></span>
+        <div data-fases="aberto">
+          <p class="hero-info">Quarta a domingo, das 8h às 18h.</p>
+          <div class="acoes">
+            <a class="btn btn-claro" href="cardapio">Ver cardápio</a>
+            <a class="btn btn-linha-claro" href="#visite">Como chegar</a>
+          </div>
         </div>
       </div>
-      <a href="https://www.google.com/maps/search/?api=1&query=Rua+Benedito+Leite+81+Atibaia" target="_blank" rel="noopener" class="botao">Abrir no mapa</a>
-    </div>
-  </section>
+    </section>
 
-  <section class="bloco bloco-verde instagram">
-    <div class="container">
-      <h2>Acompanhe a casa</h2>
-      <p>Novidades e o andamento da L'Hoèr estão no Instagram.</p>
-      <a href="https://instagram.com/lhoer.81" target="_blank" rel="noopener" class="handle">@lhoer.81</a>
-    </div>
-  </section>
+    <!-- Inauguração: some sozinha no dia seguinte à inauguração -->
+    <section class="secao inauguracao" id="inauguracao" data-fases="pre dia" aria-labelledby="t-inauguracao">
+      <div class="wrap grade-2">
+        <div>
+          <p class="sobre">Inauguração</p>
+          <h2 id="t-inauguracao">Abrimos em 1º de fevereiro.</h2>
+          <div class="contagem" data-fases="pre" aria-live="polite">
+            <span class="contagem-n" data-dias>—</span>
+            <span class="contagem-l" data-dias-label>dias</span>
+          </div>
+          <p class="texto" data-fases="pre">Estamos terminando os últimos detalhes da casa. Para a abertura, preparamos um encontro para apresentar o espaço, os cafés e a cozinha. Deixe seus dados e entraremos em contato com os detalhes.</p>
+          <p class="texto" data-fases="dia">É hoje. Obrigado a todos que se inscreveram. Esperamos você na Alameda Professor Lucas Nogueira Garcez, 81.</p>
+        </div>
 
-  <footer>
-    <div class="container">
-      <p class="marca">L'Hoèr</p>
-      <p>L'Hoèr Cafeteria LTDA · Rua Benedito Leite, 81, Atibaia</p>
-      <p>contato@lhoer.com</p>
+        <div data-fases="pre">
+          <form class="form" id="form-inscricao" autocomplete="on">
+            <div class="campo">
+              <label for="f-nome">Nome</label>
+              <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="120">
+            </div>
+            <div class="campo">
+              <label for="f-tel">Telefone</label>
+              <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 9 0000-0000" required pattern="\(\d{2}\) (\d )?\d{4}-\d{4}" title="Telefone com DDD, ex.: (11) 9 1234-5678">
+            </div>
+            <div class="campo">
+              <label for="f-email">E-mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160">
+            </div>
+            <div class="campo campo-curto">
+              <label for="f-idade">Idade</label>
+              <input id="f-idade" name="idade" type="number" inputmode="numeric" min="1" max="120" required>
+            </div>
+            <div class="campo-oculto" aria-hidden="true">
+              <label for="f-site">Não preencha</label>
+              <input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <label class="aceite">
+              <input type="checkbox" name="consentimento" value="sim" required>
+              <span>Autorizo o uso dos meus dados para o convite da inauguração, conforme a <a href="politica-de-privacidade">política de privacidade</a>.</span>
+            </label>
+            <button class="btn btn-claro" type="submit">Confirmar inscrição</button>
+            <p class="status" data-status role="status" aria-live="polite"></p>
+          </form>
+          <div class="sucesso" id="sucesso" hidden tabindex="-1">
+            <h3>Inscrição recebida<span data-primeiro-nome></span>.</h3>
+            <p>Entraremos em contato com os detalhes da inauguração. Até 1º de fevereiro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="casa" aria-labelledby="t-casa">
+      <div class="wrap">
+        <div class="grade-2 intro">
+          <div>
+            <p class="sobre">A casa</p>
+            <h2 id="t-casa">A arte de aproveitar o tempo.</h2>
+          </div>
+          <div class="texto">
+            <p>A L’Hoèr é um café de gastronomia contemporânea, com identidade brasileira e referências europeias. Fermentações, maturações e preparos têm o seu tempo, e respeitamos cada um deles.</p>
+            <p>Uma casa de concreto, madeira e jardim, feita para conversar, encontrar pessoas e ficar sem pressa.</p>
+          </div>
+        </div>
+        <ul class="pilares">
+          <li><h3>Tempo</h3><p>Reconhecer quando esperar e quando agir.</p></li>
+          <li><h3>Momento</h3><p>Valorizar as pequenas experiências vividas com atenção.</p></li>
+          <li><h3>Fortuna</h3><p>A beleza de estar vivo, encontrar pessoas e compartilhar a mesa.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao dia" aria-labelledby="t-dia">
+      <div class="wrap">
+        <p class="sobre">Ao longo do dia</p>
+        <h2 id="t-dia" class="visualmente-oculto">Ao longo do dia</h2>
+        <div class="periodos">
+          <div>
+            <h3>Manhã</h3>
+            <p>Salgados, pães e café de origem.</p>
+          </div>
+          <div>
+            <h3>Tarde</h3>
+            <p>Doces, café da tarde e boas conversas.</p>
+          </div>
+        </div>
+        <a class="btn btn-escuro" href="cardapio">Ver cardápio</a>
+      </div>
+    </section>
+
+    <section class="secao locacao" id="locacao" aria-labelledby="t-locacao">
+      <div class="wrap grade-2">
+        <div>
+          <p class="sobre">Locação do espaço</p>
+          <h2 id="t-locacao">A casa para o seu encontro.</h2>
+        </div>
+        <div class="texto">
+          <p>O espaço pode ser reservado para encontros privados, reuniões, lançamentos e celebrações. Arquitetura modernista, jardim e luz natural para receber bem os seus convidados.</p>
+          <p>Conte o que você imagina e montamos a proposta com você.</p>
+          <div class="acoes">
+            <a class="btn btn-escuro" href="mailto:contato@lhoer.com?subject=Loca%C3%A7%C3%A3o%20do%20espa%C3%A7o">Falar sobre locação</a>
+            <a class="btn btn-linha" href="https://www.instagram.com/lhoer.81/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="visite" aria-labelledby="t-visite">
+      <div class="wrap">
+        <p class="sobre">Visite</p>
+        <h2 id="t-visite">Esperamos você para um café.</h2>
+        <div class="info">
+          <div>
+            <h3>Endereço</h3>
+            <p>Alameda Professor Lucas Nogueira Garcez, 81<br>Cidade Satélite, Atibaia – SP<br>12941-650</p>
+            <p class="nota">Ao lado do Pão de Açúcar.</p>
+            <p class="links">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Alameda%20Professor%20Lucas%20Nogueira%20Garcez%2C%2081%2C%20Atibaia%20-%20SP" target="_blank" rel="noopener">Google Maps</a>
+              <a href="https://waze.com/ul?q=Alameda%20Professor%20Lucas%20Nogueira%20Garcez%2081%20Atibaia&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+            </p>
+          </div>
+          <div>
+            <h3>Horário</h3>
+            <p>Quarta a domingo<br>das 8h às 18h</p>
+            <p class="nota">Segunda e terça, fechado.</p>
+            <p class="nota" data-fases="pre">A partir da inauguração, em 1º de fevereiro.</p>
+          </div>
+          <div>
+            <h3>Contato</h3>
+            <p>
+              <a href="mailto:contato@lhoer.com">contato@lhoer.com</a><br>
+              <a href="https://www.instagram.com/lhoer.81/" target="_blank" rel="noopener">@lhoer.81</a>
+              <span data-telefone hidden><br><a href="#">Telefone</a></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <p class="assinatura">Le temps est maintenant.</p>
+      <div class="rodape-linha">
+        <span class="marca">L’Hoèr</span>
+        <nav aria-label="Rodapé">
+          <a href="https://www.instagram.com/lhoer.81/" target="_blank" rel="noopener">Instagram</a>
+          <a href="mailto:contato@lhoer.com">contato@lhoer.com</a>
+          <a href="politica-de-privacidade">Política de privacidade</a>
+        </nav>
+        <span class="copy">© <span data-ano>2026</span> L’Hoèr</span>
+      </div>
     </div>
   </footer>
 
+  <div class="aviso" id="aviso-lgpd" hidden role="region" aria-label="Aviso de privacidade">
+    <p>Este site não usa cookies de rastreamento. Dados pessoais são coletados apenas no formulário de inauguração, com o seu consentimento. <a href="politica-de-privacidade">Política de privacidade</a></p>
+    <button class="btn btn-claro btn-pequeno" type="button" data-fechar-aviso>Entendi</button>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
