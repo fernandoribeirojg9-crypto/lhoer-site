@@ -156,9 +156,9 @@ p:last-child { margin-bottom: 0; }
 .periodos p { font-size: 18px; color: var(--areia); }
 @media (max-width: 600px) { .periodos { grid-template-columns: 1fr; } }
 
-/* Locação */
-.locacao { background: var(--areia); }
-.locacao h2 { max-width: 8em; }
+/* Eventos */
+.eventos { background: var(--areia); }
+.eventos h2 { max-width: 8em; }
 
 /* Visite */
 #visite h2 { max-width: 10em; }
