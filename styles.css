@@ -139,6 +139,11 @@ p:last-child { margin-bottom: 0; }
 .pilares h3 { font-size: clamp(36px, 4vw, 52px); margin-bottom: 12px; }
 .pilares p { max-width: 20em; }
 @media (max-width: 760px) { .pilares { grid-template-columns: 1fr; } }
+.texto em { font-family: var(--serif); font-size: 1.15em; font-style: italic; }
+.nome { margin-top: clamp(64px, 9vw, 120px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid rgba(41,41,39,.2); }
+.nome-marca { font-family: var(--serif); font-weight: 500; font-size: clamp(72px, 11vw, 144px); line-height: .9; letter-spacing: -0.03em; color: var(--madeira); margin: 0; }
+.nome + .pilares { margin-top: clamp(40px, 6vw, 72px); }
+.manifesto { font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); line-height: 1.2; max-width: 24em; margin: clamp(64px, 9vw, 112px) 0 0; }
 
 /* Ao longo do dia */
 .dia { background: var(--carvao); color: var(--offwhite); }
@@ -167,6 +172,8 @@ p:last-child { margin-bottom: 0; }
 /* Rodapé */
 .rodape { background: var(--verde); color: var(--offwhite); padding: clamp(72px, 10vw, 128px) 0 40px; }
 .assinatura { font-family: var(--serif); font-size: clamp(48px, 9vw, 128px); line-height: .95; letter-spacing: -0.03em; margin: 0 0 clamp(56px, 8vw, 96px); max-width: 10em; }
+.rodape .assinatura { margin-bottom: 12px; }
+.assinatura-traducao { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 30px); color: var(--areia); margin: 0 0 clamp(56px, 8vw, 96px); }
 .rodape-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; border-top: 1px solid rgba(241,238,230,.25); padding-top: 24px; font-size: 14px; }
 .rodape-linha .marca { font-size: 26px; }
 .rodape-linha nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
