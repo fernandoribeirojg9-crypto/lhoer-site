@@ -322,7 +322,10 @@ function montar() {
   $('#data').value = hoje();
   if (cfg.leitura) {
     document.body.classList.add('leitura'); $('#avisoLeitura').hidden = false;
-    document.querySelectorAll('nav.abas button').forEach(x => x.hidden = x.dataset.aba !== 'resumo'); abrirAba('resumo');
+    const nav = document.querySelector('nav.abas');
+    nav.querySelectorAll('button').forEach(x => x.hidden = !['resumo', 'lista'].includes(x.dataset.aba));
+    nav.insertBefore(nav.querySelector('[data-aba=resumo]'), nav.querySelector('[data-aba=lista]'));
+    abrirAba('resumo');
   } else carregar();
 }
 function escolherTipo(v) {
