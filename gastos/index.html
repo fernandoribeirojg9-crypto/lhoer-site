@@ -95,6 +95,25 @@ details.painel summary{cursor:pointer;font:600 15px var(--sans);color:var(--verd
 .pagar-form{padding:4px 14px 14px;border-top:1px solid var(--verde);background:var(--offwhite)}
 .cartao-linha{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--areia);font-size:14px}
 .cartao-linha button{background:none;border:0;color:var(--verde);text-decoration:underline;cursor:pointer;font:500 13px var(--sans)}
+nav.abas button{padding:14px 2px;font-size:13px}
+.info-item{margin-top:8px;padding:10px 12px;border-radius:6px;background:#fff;border:1px solid var(--areia);font-size:14px}
+.info-item.estoura{background:#f3e3dc;border-color:#d9b3a3;color:#7a2e17}
+.caixa{background:#fff;border:1px solid var(--areia);border-radius:6px;margin:12px 0}
+.caixa .neg b,.neg{color:#7a2e17}
+details.sec{background:#fff;border:1px solid var(--areia);border-radius:6px;margin:10px 0}
+details.sec summary{cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;list-style:none}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary b{font:500 19px var(--serif)}
+details.sec summary span{font-size:13px;color:var(--madeira)}
+.ti{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 14px;border-top:1px solid var(--areia);font-size:14px}
+.ti .meta{font-size:12px;color:var(--madeira)}
+.ti .n{text-align:right;white-space:nowrap}
+.ti.estourou{background:#fbf1ec}
+.barra{grid-column:1/3;height:4px;background:var(--offwhite);border-radius:2px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--verde)}
+.ti.estourou .barra i{background:#a8432a}
+.leitura-aviso{background:var(--areia);color:var(--carvao);font-size:13px;padding:8px 20px;text-align:center}
+.leitura [data-pagar],.leitura [data-cancpg],.leitura #lista button[data-id],.leitura #novoCartao,.leitura [data-editar],.leitura [data-ativo],.leitura .pagar-form{display:none!important}
 </style>
 </head>
 <body>
@@ -116,11 +135,13 @@ details.painel summary{cursor:pointer;font:600 15px var(--sans);color:var(--verd
     <div class="logo">L’Hoèr<small>Gastos</small></div>
     <button id="sair" type="button">Sair (<span id="quem"></span>)</button>
   </header>
+  <div class="leitura-aviso" id="avisoLeitura" hidden>Acesso só de leitura</div>
   <main>
     <nav class="abas" role="tablist">
       <button role="tab" data-aba="lancar" aria-selected="true">Lançar</button>
       <button role="tab" data-aba="faturas" aria-selected="false">Faturas</button>
       <button role="tab" data-aba="lista" aria-selected="false">Gastos</button>
+      <button role="tab" data-aba="teto" aria-selected="false">Teto</button>
       <button role="tab" data-aba="resumo" aria-selected="false">Resumo</button>
     </nav>
 
@@ -181,9 +202,13 @@ details.painel summary{cursor:pointer;font:600 15px var(--sans);color:var(--verd
         <div id="blocoPagou"><label for="pagou">Quem pagou (de quem saiu o dinheiro)</label>
         <select id="pagou" required></select></div>
 
+        <label for="item">Item da planilha de teto</label>
+        <select id="item"></select>
+        <div id="infoItem" class="info-item" hidden></div>
+
         <div class="linha">
           <div id="blocoForma"><label for="forma">Forma</label><select id="forma" required></select></div>
-          <div><label for="secao">Entra em</label><select id="secao" required></select></div>
+          <div><label for="secao">Seção</label><select id="secao" required></select></div>
         </div>
 
         <div id="erroGasto" class="aviso erro" hidden></div>
@@ -229,6 +254,16 @@ details.painel summary{cursor:pointer;font:600 15px var(--sans);color:var(--verd
       <div id="lista"></div>
     </section>
 
+    <!-- TETO -->
+    <section id="aba-teto" hidden>
+      <h1>Teto x real</h1>
+      <p class="sub">Quanto já foi comprado em cada item da planilha de teto. Conta o valor total da compra, mesmo parcelada.</p>
+      <div class="fat-tot caixa"><div>Teto total<b id="tetoTotal"></b></div><div>Comprado<b id="tetoReal"></b></div><div id="tetoSaldoBox">Saldo<b id="tetoSaldo"></b></div></div>
+      <p class="sub" id="tetoEstouro"></p>
+      <label class="check"><input type="checkbox" id="soComGasto"> Só itens com gasto</label>
+      <div id="tetoSecoes"></div>
+    </section>
+
     <!-- RESUMO -->
     <section id="aba-resumo" hidden>
       <h1>Resumo</h1>
@@ -251,7 +286,7 @@ details.painel summary{cursor:pointer;font:600 15px var(--sans);color:var(--verd
 /* URL do App da Web do Google Apps Script (termina em /exec). */
 const API = 'https://script.google.com/macros/s/AKfycbyR8hAoWl_vH0PzBZPm-LSN01YaAMshf2luPyqDMmLYmj3AZSzbyUuWlcqKcVMtZxyOdg/exec';
 const CARTAO = 'Cartão de crédito';
-const VERSAO_SCRIPT = 3;
+const VERSAO_SCRIPT = 4;
 
 const $ = s => document.querySelector(s);
 const brl = v => (Math.round(v * 100) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -264,7 +299,7 @@ const mesBR = ym => { const [a, m] = String(ym).split('-'); return m ? `${MESES[
 const dataBR = s => { const [a, m, d] = String(s).split('-'); return d ? `${d}/${m}/${a}` : s; };
 const addMes = (ym, k) => { const [a, m] = ym.split('-').map(Number); const d = new Date(a, m - 1 + k, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
 const vencimento = (ym, dia) => { const [a, m] = ym.split('-').map(Number); const ult = new Date(a, m, 0).getDate(); return `${ym}-${String(Math.min(dia, ult)).padStart(2, '0')}`; };
-let cfg = null, dados = { itens: [], cartoes: [], parcelas: [], pagamentos: [] }, arquivo = null, tipoComp = '', modo = 'À vista';
+let cfg = null, dados = { itens: [], cartoes: [], parcelas: [], pagamentos: [], teto: [] }, arquivo = null, tipoComp = '', modo = 'À vista';
 
 async function chamar(acao, extra) {
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -300,7 +335,10 @@ function montar() {
   $('#modos').querySelectorAll('button').forEach(b => b.onclick = () => escolherModo(b.dataset.v));
   escolherTipo(cfg.comprovantes[0]); escolherModo('À vista');
   $('#data').value = hoje();
-  carregar();
+  if (cfg.leitura) {
+    document.body.classList.add('leitura'); $('#avisoLeitura').hidden = false;
+    document.querySelector('nav.abas button[data-aba=lancar]').hidden = true; abrirAba('resumo');
+  } else carregar();
 }
 function escolherTipo(v) {
   tipoComp = v;
@@ -345,7 +383,7 @@ $('#irCartoes').onclick = ev => { ev.preventDefault(); abrirAba('faturas'); $('#
 document.querySelectorAll('nav.abas button').forEach(b => b.onclick = () => abrirAba(b.dataset.aba));
 function abrirAba(aba) {
   document.querySelectorAll('nav.abas button').forEach(x => x.setAttribute('aria-selected', x.dataset.aba === aba));
-  ['lancar', 'faturas', 'lista', 'resumo'].forEach(a => $('#aba-' + a).hidden = a !== aba);
+  ['lancar', 'faturas', 'lista', 'teto', 'resumo'].forEach(a => $('#aba-' + a).hidden = a !== aba);
   if (aba !== 'lancar') carregar();
   window.scrollTo(0, 0);
 }
@@ -385,7 +423,7 @@ $('#formGasto').onsubmit = async ev => {
   const c = modo === CARTAO;
   const d = { modo, valor: $('#valor').value.trim(), data: $('#data').value, fornecedor: $('#fornecedor').value.trim(),
     descricao: $('#descricao').value.trim(), pagou: c ? '' : $('#pagou').value, forma: c ? '' : $('#forma').value,
-    secao: $('#secao').value, comprovante: tipoComp, arquivo, cartao: c ? $('#cartao').value : '',
+    secao: $('#secao').value, item: $('#item').value, comprovante: tipoComp, arquivo, cartao: c ? $('#cartao').value : '',
     parcelas: c ? Math.floor(+$('#nParcelas').value) : 1, primeiroMes: c ? $('#primeiroMes').value : '' };
   const falta = [];
   if (!(num(d.valor) > 0)) falta.push('valor');
@@ -405,6 +443,7 @@ $('#formGasto').onsubmit = async ev => {
     mostrar($('#okGasto'), c ? `Salvo: ${brl(num(d.valor))} no ${cartaoSel().nome}${d.parcelas > 1 ? ` em ${d.parcelas}x` : ''}. Quem pagar a fatura, registre na aba Faturas.`
                              : `Salvo: ${brl(num(d.valor))} · ${d.pagou} · ${d.secao}`);
     ['valor', 'fornecedor', 'descricao'].forEach(i => $('#' + i).value = ''); limparArquivo(); previaParcelas();
+    $('#item').value = ''; escolherItem();
     carregar();
   } catch (e) { mostrar($('#erroGasto'), erroRede(e)); }
   b.disabled = false; b.textContent = 'Salvar gasto';
@@ -412,9 +451,9 @@ $('#formGasto').onsubmit = async ev => {
 
 /* ---------- dados ---------- */
 async function carregar() {
-  try { const j = await chamar('listar'); if (j.ok) { dados = { itens: j.itens || [], cartoes: j.cartoes || [], parcelas: j.parcelas || [], pagamentos: j.pagamentos || [] }; desenhar(); } } catch (e) {}
+  try { const j = await chamar('listar'); if (j.ok) { dados = { itens: j.itens || [], cartoes: j.cartoes || [], parcelas: j.parcelas || [], pagamentos: j.pagamentos || [], teto: j.teto || [] }; desenhar(); } } catch (e) {}
 }
-function desenhar() { desenharCartoes(); desenharFaturas(); desenharLista(); desenharResumo(); }
+function desenhar() { desenharCartoes(); desenharFaturas(); desenharLista(); desenharResumo(); desenharItens(); desenharTeto(); }
 
 /* ---------- cartões ---------- */
 function desenharCartoes() {
@@ -531,6 +570,7 @@ function desenharLista() {
     return `<div class="item ${i.situacao === 'Ativo' ? '' : 'cancelado'}">
       <div class="top"><strong>${esc(i.fornecedor || 'Sem fornecedor')}</strong><span class="v">${brl(i.valor)}</span></div>
       <div class="meta">${dataBR(i.data)} · ${c ? `${esc(ct ? ct.nome : 'cartão')}${i.parcelas > 1 ? ` em ${i.parcelas}x` : ''}, 1ª fatura ${mesBR(i.primeiroMes)}` : esc(i.pagou) + ' · ' + esc(i.forma)}</div>
+      ${i.item ? `<div class="meta">Item: ${esc((dados.teto.find(t => t.id === i.item) || { item: i.item }).item)}</div>` : ''}
       <div class="meta"><span class="tag">${esc(i.secao)}</span><span class="tag ${/^Sem/.test(i.comprovante) ? 'falta' : ''}">${/^Sem/.test(i.comprovante) ? 'Sem comprovante' : esc(i.comprovante)}</span></div>
       ${i.descricao ? `<div class="meta">${esc(i.descricao)}</div>` : ''}
       <div class="meta">${i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">Ver arquivo</a>` : ''}
@@ -558,6 +598,58 @@ function desenharResumo() {
   faturas().filter(f => f.falta > 0.004).forEach(f => { const c = dados.cartoes.find(x => x.id === f.cartao); const k = c ? c.nome : f.cartao; aberto[k] = (aberto[k] || 0) + f.falta; });
   $('#tAberto').innerHTML = tab(Object.entries(aberto)) || '<tr><td>Nada em aberto.</td></tr>';
   $('#tSecao').innerHTML = tab(cfg.secoes.map(s => [s, ativos.filter(i => i.secao === s).reduce((t, i) => t + i.valor, 0)]).filter(([, v]) => v > 0)) || '<tr><td>Nada ainda.</td></tr>';
+}
+
+/* ---------- teto por item ---------- */
+function realPorItem() {
+  const m = {}; dados.itens.filter(i => i.situacao === 'Ativo' && i.item).forEach(i => m[i.item] = (m[i.item] || 0) + i.valor); return m;
+}
+function desenharItens() {
+  const atual = $('#item').value, sec = {};
+  dados.teto.forEach(t => (sec[t.secao] = sec[t.secao] || []).push(t));
+  $('#item').innerHTML = '<option value="">Não está na planilha (escolha a seção abaixo)</option>' +
+    Object.keys(sec).map(k => `<optgroup label="${esc(k)}">${sec[k].map(t => `<option value="${esc(t.id)}">${esc(t.item)}</option>`).join('')}</optgroup>`).join('');
+  $('#item').value = dados.teto.some(t => t.id === atual) ? atual : '';
+  escolherItem();
+}
+function escolherItem() {
+  const t = dados.teto.find(x => x.id === $('#item').value);
+  if (t) { $('#secao').value = t.secao; $('#secao').disabled = true; } else $('#secao').disabled = false;
+  infoItem();
+}
+function infoItem() {
+  const t = dados.teto.find(x => x.id === $('#item').value), el = $('#infoItem');
+  if (!t) { el.hidden = true; return; }
+  const real = realPorItem()[t.id] || 0, v = num($('#valor').value) || 0, depois = cent(t.teto - real - v);
+  el.hidden = false; el.classList.toggle('estoura', depois < -0.004);
+  el.innerHTML = `Teto ${brl(t.teto)} · já comprado ${brl(real)} · saldo ${brl(cent(t.teto - real))}` +
+    (t.responsavel ? `<br>Responsável pela compra: ${esc(t.responsavel)}` : '') +
+    (v > 0 ? `<br><b>${depois < -0.004 ? `Atenção: com este gasto o item passa do teto em ${brl(-depois)}.` : `Depois deste gasto sobra ${brl(depois)}.`}</b>` : '');
+}
+$('#item').addEventListener('change', escolherItem);
+$('#valor').addEventListener('input', infoItem);
+
+$('#soComGasto').onchange = desenharTeto;
+function desenharTeto() {
+  const real = realPorItem(), ativos = dados.itens.filter(i => i.situacao === 'Ativo');
+  const tT = dados.teto.reduce((s, t) => s + t.teto, 0), tR = ativos.reduce((s, i) => s + i.valor, 0);
+  $('#tetoTotal').textContent = brl(tT); $('#tetoReal').textContent = brl(tR); $('#tetoSaldo').textContent = brl(tT - tR);
+  $('#tetoSaldoBox').classList.toggle('neg', tT - tR < 0);
+  const est = dados.teto.filter(t => (real[t.id] || 0) > t.teto + 0.004);
+  $('#tetoEstouro').innerHTML = est.length ? `<span class="neg">${est.length} ${est.length > 1 ? 'itens passaram' : 'item passou'} do teto, somando ${brl(est.reduce((s, t) => s + real[t.id] - t.teto, 0))} a mais.</span>` : '';
+  const so = $('#soComGasto').checked;
+  $('#tetoSecoes').innerHTML = cfg.secoes.map(sec => {
+    const its = dados.teto.filter(t => t.secao === sec), fora = ativos.filter(i => i.secao === sec && !i.item);
+    const st = its.reduce((s, t) => s + t.teto, 0), sr = ativos.filter(i => i.secao === sec).reduce((s, i) => s + i.valor, 0);
+    if (!its.length && !fora.length) return '';
+    const linhas = its.filter(t => !so || real[t.id]).map(t => {
+      const r = real[t.id] || 0, pct = t.teto ? Math.min(100, r / t.teto * 100) : 100;
+      return `<div class="ti ${r > t.teto + 0.004 ? 'estourou' : ''}"><span>${esc(t.item)}<div class="meta">${esc(t.responsavel || '')}</div></span>
+        <span class="n">${brl(r)}<div class="meta">de ${brl(t.teto)}</div></span>${r ? `<div class="barra"><i style="width:${pct}%"></i></div>` : ''}</div>`; }).join('');
+    const foraTot = fora.reduce((s, i) => s + i.valor, 0);
+    return `<details class="sec" ${est.some(t => t.secao === sec) ? 'open' : ''}><summary><b>${esc(sec)}</b><span class="n ${sr > st ? 'neg' : ''}">${brl(sr)} de ${brl(st)}</span></summary>
+      ${linhas}${foraTot ? `<div class="ti"><span>Gastos fora da lista<div class="meta">${fora.length} lançamento(s) sem item</div></span><span class="n">${brl(foraTot)}</span></div>` : ''}</details>`;
+  }).join('');
 }
 
 iniciar();
