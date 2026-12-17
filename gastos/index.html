@@ -24,7 +24,7 @@ h1{font:500 34px/1.05 var(--serif);margin:8px 0 4px}
 h2{font:500 26px/1.1 var(--serif);margin:28px 0 10px}
 .sub{color:var(--madeira);margin:0 0 18px;font-size:14px}
 label{display:block;font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--madeira);margin:16px 0 6px}
-input,select,textarea{width:100%;font:400 17px var(--sans);color:var(--carvao);background:#fff;border:1px solid var(--areia);border-radius:6px;padding:12px;appearance:none;-webkit-appearance:none}
+input:not([type=checkbox]),select,textarea{width:100%;font:400 17px var(--sans);color:var(--carvao);background:#fff;border:1px solid var(--areia);border-radius:6px;padding:12px;appearance:none;-webkit-appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--madeira) 50%),linear-gradient(135deg,var(--madeira) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:32px}
 textarea{min-height:84px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--verde);outline-offset:1px}
@@ -62,6 +62,26 @@ td{padding:9px 0;border-bottom:1px solid var(--areia)}td.n{text-align:right;font
 .entrar .logo{color:var(--verde);font-size:48px}
 .entrar p{color:var(--madeira)}
 .assin{font:italic 400 17px var(--serif);color:var(--madeira);margin-top:40px}
+.opcoes.dois{grid-template-columns:1fr 1fr}.opcoes small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+.check{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font:400 14px var(--sans);color:var(--carvao)}
+.check input,.parc input{accent-color:var(--verde)}
+.fatura{background:#fff;border:1px solid var(--areia);border-radius:6px;margin:14px 0;overflow:hidden}
+.fatura .cab{background:var(--verde);color:var(--offwhite);padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fatura .cab b{font:500 20px var(--serif)}
+.fatura .cab span{font-size:13px}
+.parc{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:10px 14px;border-top:1px solid var(--areia);align-items:start}
+.parc input{width:20px;height:20px;margin-top:2px}
+.parc .v{font-weight:600;white-space:nowrap;text-align:right}
+.parc .meta{font-size:13px;color:var(--madeira)}
+.parc.quitada{opacity:.55}
+.parc .pg{font-size:13px;color:var(--verde)}
+.parc .pg button{background:none;border:0;color:var(--madeira);text-decoration:underline;font:400 12px var(--sans);cursor:pointer;padding:0;margin-left:6px}
+.fatura .acoes{padding:10px 14px;border-top:1px solid var(--areia)}
+.fatura .acoes .btn{margin:0;padding:12px}
+.painel{background:#fff;border:1px solid var(--verde);border-radius:6px;padding:4px 16px 16px;margin:16px 0}
+.painel h2{margin-top:14px}
+.pi{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--areia);font-size:14px}
+.pi input{padding:8px;font-size:16px;text-align:right}
 </style>
 </head>
 <body>
@@ -86,16 +106,23 @@ td{padding:9px 0;border-bottom:1px solid var(--areia)}td.n{text-align:right;font
   <main>
     <nav class="abas" role="tablist">
       <button role="tab" data-aba="lancar" aria-selected="true">Lançar</button>
-      <button role="tab" data-aba="lista" aria-selected="false">Lançamentos</button>
+      <button role="tab" data-aba="parcelas" aria-selected="false">Parcelas</button>
+      <button role="tab" data-aba="lista" aria-selected="false">Gastos</button>
       <button role="tab" data-aba="resumo" aria-selected="false">Resumo</button>
     </nav>
 
     <!-- LANÇAR -->
     <section id="aba-lancar">
       <h1>Novo gasto</h1>
-      <p class="sub">Comece pelo comprovante. Se não houver, descreva o combinado.</p>
+      <p class="sub">Registre a compra. Se foi parcelada no cartão, quem paga cada parcela entra depois, na aba Parcelas.</p>
 
       <form id="formGasto" novalidate>
+        <label>Como foi pago</label>
+        <div class="opcoes dois" id="modos">
+          <button type="button" data-v="À vista" aria-pressed="true">À vista<br><small>Pix, dinheiro, débito, boleto</small></button>
+          <button type="button" data-v="Parcelado no cartão" aria-pressed="false">Parcelado no cartão<br><small>outro sócio pode pagar as parcelas</small></button>
+        </div>
+
         <label>Comprovante</label>
         <div class="opcoes" id="tiposComprovante"></div>
 
@@ -112,10 +139,20 @@ td{padding:9px 0;border-bottom:1px solid var(--areia)}td.n{text-align:right;font
         </div>
 
         <div class="linha">
-          <div class="valor"><label for="valor">Valor (R$)</label>
+          <div class="valor"><label for="valor" id="rotValor">Valor (R$)</label>
             <input id="valor" inputmode="decimal" placeholder="0,00" required></div>
-          <div><label for="data">Data do pagamento</label>
+          <div><label for="data" id="rotData">Data do pagamento</label>
             <input id="data" type="date" required></div>
+        </div>
+
+        <div id="blocoParcelas" hidden>
+          <div class="linha">
+            <div><label for="nParcelas">Parcelas</label>
+              <input id="nParcelas" type="number" inputmode="numeric" min="1" max="24" value="4"></div>
+            <div><label for="primeiroMes">1ª parcela na fatura de</label>
+              <input id="primeiroMes" type="month"></div>
+          </div>
+          <p class="sub" id="previaParcelas" style="margin:8px 0 0"></p>
         </div>
 
         <label for="fornecedor">Fornecedor ou pessoa</label>
@@ -123,13 +160,13 @@ td{padding:9px 0;border-bottom:1px solid var(--areia)}td.n{text-align:right;font
         <datalist id="fornecedoresAnteriores"></datalist>
 
         <label for="descricao">O que foi pago <span id="obrigDesc"></span></label>
-        <textarea id="descricao" maxlength="1000" placeholder="Ex.: 2 sacos de argamassa e rejunte da cozinha. Ou cole aqui a mensagem do WhatsApp."></textarea>
+        <textarea id="descricao" maxlength="1000" placeholder="Ex.: viga de aço para a obra. Ou cole aqui a mensagem do WhatsApp."></textarea>
 
-        <label for="pagou">Quem pagou</label>
+        <label for="pagou" id="rotPagou">Quem pagou (de quem saiu o dinheiro)</label>
         <select id="pagou" required></select>
 
         <div class="linha">
-          <div><label for="forma">Forma</label><select id="forma" required></select></div>
+          <div id="blocoForma"><label for="forma">Forma</label><select id="forma" required></select></div>
           <div><label for="secao">Entra em</label><select id="secao" required></select></div>
         </div>
 
@@ -139,9 +176,36 @@ td{padding:9px 0;border-bottom:1px solid var(--areia)}td.n{text-align:right;font
       </form>
     </section>
 
+    <!-- PARCELAS -->
+    <section id="aba-parcelas" hidden>
+      <h1>Parcelas</h1>
+      <p class="sub">Agrupadas por fatura. Marque as parcelas que alguém pagou e registre quem pagou. Uma parcela pode ser dividida entre sócios: mude o valor.</p>
+      <label class="check"><input type="checkbox" id="mostrarQuitadas"> Mostrar faturas já quitadas</label>
+      <div id="faturas"></div>
+
+      <div id="painelPagar" class="painel" hidden>
+        <h2>Registrar pagamento</h2>
+        <div id="pagarItens"></div>
+        <div class="linha">
+          <div><label for="pgPagou">Quem pagou</label><select id="pgPagou"></select></div>
+          <div><label for="pgData">Data</label><input id="pgData" type="date"></div>
+        </div>
+        <label for="pgObs">Observação (opcional)</label>
+        <input id="pgObs" maxlength="300" placeholder="Ex.: pagou metade da fatura de janeiro">
+        <label>Comprovante (opcional)</label>
+        <input id="pgArquivo" type="file" accept="image/*,application/pdf">
+        <div id="erroPagar" class="aviso erro" hidden></div>
+        <div class="linha">
+          <button class="btn sec" type="button" id="pgFechar">Voltar</button>
+          <button class="btn" type="button" id="pgSalvar">Salvar pagamento</button>
+        </div>
+      </div>
+      <div id="okPagar" class="aviso ok" hidden></div>
+    </section>
+
     <!-- LISTA -->
     <section id="aba-lista" hidden>
-      <h1>Lançamentos</h1>
+      <h1>Gastos</h1>
       <div class="filtro">
         <select id="fSecao"><option value="">Todas as seções</option></select>
         <select id="fPagou"><option value="">Todos os sócios</option></select>
@@ -153,22 +217,36 @@ td{padding:9px 0;border-bottom:1px solid var(--areia)}td.n{text-align:right;font
     <!-- RESUMO -->
     <section id="aba-resumo" hidden>
       <h1>Resumo</h1>
-      <p class="sub">Só lançamentos ativos. A planilha de teto é atualizada a partir daqui.</p>
+      <p class="sub">Só lançamentos ativos.</p>
+      <div class="sub" style="margin:0">Total comprado</div>
       <div class="total" id="totalGeral">R$ 0,00</div>
       <p class="sub" id="semComprov"></p>
-      <h2>Por quem pagou</h2><table id="tPagou"></table>
-      <h2>Por seção</h2><table id="tSecao"></table>
+      <h2>Quanto cada um já desembolsou</h2>
+      <p class="sub">Compras à vista + parcelas que a pessoa pagou. É isso que conta para a participação.</p>
+      <table id="tPagou"></table>
+      <h2>Em aberto no cartão</h2>
+      <p class="sub">Parcelas que ainda ninguém pagou, por titular do cartão.</p>
+      <table id="tAberto"></table>
+      <h2>Comprado por seção</h2><table id="tSecao"></table>
     </section>
   </main>
 </div>
 
 <script>
-/* Cole aqui a URL do App da Web do Google Apps Script (termina em /exec). */
+/* URL do App da Web do Google Apps Script (termina em /exec). */
 const API = 'https://script.google.com/macros/s/AKfycbyR8hAoWl_vH0PzBZPm-LSN01YaAMshf2luPyqDMmLYmj3AZSzbyUuWlcqKcVMtZxyOdg/exec';
+const PARCELADO = 'Parcelado no cartão';
 
 const $ = s => document.querySelector(s);
-const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-let cfg = null, itens = [], arquivo = null, tipoComp = '';
+const brl = v => (Math.round(v * 100) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const num = v => { if (typeof v === 'number') return v; let s = String(v || '').trim().replace(/[^\d.,-]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if (!/^-?\d+\.\d{1,2}$/.test(s)) s = s.replace(/\./g, ''); return Number(s); };
+const cent = v => Math.round(v * 100) / 100;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const mesBR = ym => { const [a, m] = String(ym).split('-'); return m ? `${MESES[+m - 1]}/${a}` : ym; };
+const dataBR = s => { const [a, m, d] = String(s).split('-'); return d ? `${d}/${m}/${a}` : s; };
+let cfg = null, dados = { itens: [], parcelas: [], pagamentos: [] }, arquivo = null, tipoComp = '', modo = 'À vista';
 
 async function chamar(acao, extra) {
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -178,150 +256,243 @@ async function chamar(acao, extra) {
   return j;
 }
 function mostrar(el, txt) { el.textContent = txt; el.hidden = !txt; }
-function opcoes(sel, lista, vazio) {
-  sel.innerHTML = (vazio ? `<option value="">${vazio}</option>` : '') + lista.map(x => `<option>${x}</option>`).join('');
-}
+function opcoes(sel, lista, vazio) { sel.innerHTML = (vazio ? `<option value="">${vazio}</option>` : '') + lista.map(x => `<option>${esc(x)}</option>`).join(''); }
 function hoje() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+const erroRede = e => e.message === 'Failed to fetch' ? 'Sem conexão. Nada foi salvo; tente de novo.' : e.message;
 
 /* ---------- entrar / sair ---------- */
 async function iniciar() {
   if (!localStorage.getItem('lhoer_codigo')) { $('#telaEntrar').hidden = false; return; }
-  try {
-    const j = await chamar('entrar');
-    if (!j.ok) throw new Error(j.erro);
-    cfg = j; montar();
-  } catch (e) { $('#telaEntrar').hidden = false; mostrar($('#erroEntrar'), e.message === 'Failed to fetch' ? 'Sem conexão com o servidor.' : e.message); }
+  try { const j = await chamar('entrar'); if (!j.ok) throw new Error(j.erro); cfg = j; montar(); }
+  catch (e) { $('#telaEntrar').hidden = false; mostrar($('#erroEntrar'), e.message === 'Failed to fetch' ? 'Sem conexão com o servidor.' : e.message); }
 }
-$('#formEntrar').onsubmit = async ev => {
-  ev.preventDefault(); localStorage.setItem('lhoer_codigo', $('#codigo').value.trim());
-  mostrar($('#erroEntrar'), ''); await iniciar();
-};
+$('#formEntrar').onsubmit = async ev => { ev.preventDefault(); localStorage.setItem('lhoer_codigo', $('#codigo').value.trim()); mostrar($('#erroEntrar'), ''); await iniciar(); };
 function sair() { localStorage.removeItem('lhoer_codigo'); $('#app').hidden = true; $('#telaEntrar').hidden = false; }
 $('#sair').onclick = sair;
 
 function montar() {
   $('#telaEntrar').hidden = true; $('#app').hidden = false; $('#quem').textContent = cfg.nome;
-  opcoes($('#pagou'), cfg.pagadores, 'Escolha…');
-  opcoes($('#forma'), cfg.formas, 'Escolha…');
-  opcoes($('#secao'), cfg.secoes, 'Escolha…');
-  opcoes($('#fSecao'), cfg.secoes, 'Todas as seções');
-  opcoes($('#fPagou'), cfg.pagadores, 'Todos os sócios');
+  if (!cfg.versao || cfg.versao < 2) alert('O script do Google ainda é a versão 1. Parcelas não vão funcionar até ele ser atualizado.');
+  opcoes($('#pagou'), cfg.pagadores, 'Escolha…'); opcoes($('#pgPagou'), cfg.pagadores, 'Escolha…');
+  opcoes($('#forma'), cfg.formas, 'Escolha…'); opcoes($('#secao'), cfg.secoes, 'Escolha…');
+  opcoes($('#fSecao'), cfg.secoes, 'Todas as seções'); opcoes($('#fPagou'), cfg.pagadores, 'Todos os sócios');
   const rot = ['Nota fiscal', 'Comprovante (Pix, cartão)', 'Sem comprovante'];
-  $('#tiposComprovante').innerHTML = cfg.comprovantes.map((c, i) =>
-    `<button type="button" data-v="${c}" aria-pressed="false">${rot[i] || c}</button>`).join('');
+  $('#tiposComprovante').innerHTML = cfg.comprovantes.map((c, i) => `<button type="button" data-v="${esc(c)}" aria-pressed="false">${rot[i] || esc(c)}</button>`).join('');
   $('#tiposComprovante').querySelectorAll('button').forEach(b => b.onclick = () => escolherTipo(b.dataset.v));
-  escolherTipo(cfg.comprovantes[0]);
-  $('#data').value = hoje();
+  $('#modos').querySelectorAll('button').forEach(b => b.onclick = () => escolherModo(b.dataset.v));
+  escolherTipo(cfg.comprovantes[0]); escolherModo('À vista');
+  $('#data').value = hoje(); $('#primeiroMes').value = hoje().slice(0, 7);
   carregar();
 }
 function escolherTipo(v) {
   tipoComp = v;
   $('#tiposComprovante').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-  const sem = /^Sem/.test(v);
-  $('#blocoArquivo').hidden = sem;
-  if (sem) limparArquivo();
+  const sem = /^Sem/.test(v); $('#blocoArquivo').hidden = sem; if (sem) limparArquivo();
   $('#obrigDesc').textContent = sem ? '(obrigatório)' : '(opcional)';
 }
+function escolherModo(v) {
+  modo = v; const p = v === PARCELADO;
+  $('#modos').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  $('#blocoParcelas').hidden = !p; $('#blocoForma').hidden = p;
+  $('#rotPagou').textContent = p ? 'Titular do cartão (em nome de quem está o cartão)' : 'Quem pagou (de quem saiu o dinheiro)';
+  $('#rotValor').textContent = p ? 'Valor total (R$)' : 'Valor (R$)';
+  $('#rotData').textContent = p ? 'Data da compra' : 'Data do pagamento';
+  previaParcelas();
+}
+function previaParcelas() {
+  const v = num($('#valor').value), n = Math.floor(+$('#nParcelas').value);
+  if (!(v > 0 && n >= 1)) { $('#previaParcelas').textContent = ''; return; }
+  const base = Math.floor(v * 100 / n) / 100, ult = cent(v - base * (n - 1));
+  const [a, m] = ($('#primeiroMes').value || '').split('-').map(Number);
+  let fim = ''; if (a) { const d = new Date(a, m - 1 + n - 1, 1); fim = ` até ${MESES[d.getMonth()]}/${d.getFullYear()}`; }
+  $('#previaParcelas').textContent = `${n}x de ${brl(base)}${ult !== base ? ` (última ${brl(ult)})` : ''}${fim}.`;
+}
+['#valor', '#nParcelas', '#primeiroMes'].forEach(id => $(id).addEventListener('input', previaParcelas));
 
 /* ---------- abas ---------- */
-document.querySelectorAll('nav.abas button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('nav.abas button').forEach(x => x.setAttribute('aria-selected', x === b));
-  ['lancar', 'lista', 'resumo'].forEach(a => $('#aba-' + a).hidden = a !== b.dataset.aba);
-  if (b.dataset.aba !== 'lancar') carregar();
+document.querySelectorAll('nav.abas button').forEach(b => b.onclick = () => abrirAba(b.dataset.aba));
+function abrirAba(aba) {
+  document.querySelectorAll('nav.abas button').forEach(x => x.setAttribute('aria-selected', x.dataset.aba === aba));
+  ['lancar', 'parcelas', 'lista', 'resumo'].forEach(a => $('#aba-' + a).hidden = a !== aba);
+  if (aba !== 'lancar') carregar();
   window.scrollTo(0, 0);
-});
+}
 
 /* ---------- arquivo: reduz a foto antes de enviar ---------- */
 $('#tirarFoto').onclick = () => $('#arquivo').click();
 $('#escolherArquivo').onclick = () => $('#arquivoGaleria').click();
-$('#arquivo').onchange = e => lerArquivo(e.target.files[0]);
-$('#arquivoGaleria').onchange = e => lerArquivo(e.target.files[0]);
+$('#arquivo').onchange = async e => { arquivo = await prepararArquivo(e.target.files[0], $('#previa'), $('#erroGasto')); };
+$('#arquivoGaleria').onchange = async e => { arquivo = await prepararArquivo(e.target.files[0], $('#previa'), $('#erroGasto')); };
 function limparArquivo() { arquivo = null; $('#previa').innerHTML = ''; $('#arquivo').value = ''; $('#arquivoGaleria').value = ''; }
-async function lerArquivo(f) {
-  if (!f) return;
-  mostrar($('#erroGasto'), '');
+async function prepararArquivo(f, previa, erro) {
+  if (!f) return null; mostrar(erro, '');
   if (f.type === 'application/pdf') {
-    if (f.size > 6 * 1024 * 1024) { mostrar($('#erroGasto'), 'PDF acima de 6 MB.'); return; }
-    arquivo = { tipo: f.type, base64: await paraBase64(f) };
-    $('#previa').innerHTML = `<p class="nome">PDF: ${f.name.replace(/[<>&]/g, '')}</p>`;
-    return;
+    if (f.size > 6 * 1024 * 1024) { mostrar(erro, 'PDF acima de 6 MB.'); return null; }
+    if (previa) previa.innerHTML = `<p class="nome">PDF: ${esc(f.name)}</p>`;
+    return { tipo: f.type, base64: await paraBase64(f) };
   }
   try {
     const img = await createImageBitmap(f);
-    const max = 1800, k = Math.min(1, max / Math.max(img.width, img.height));
+    const k = Math.min(1, 1800 / Math.max(img.width, img.height));
     const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     const url = c.toDataURL('image/jpeg', 0.82);
-    arquivo = { tipo: 'image/jpeg', base64: url.split(',')[1] };
-    $('#previa').innerHTML = `<img alt="Prévia do comprovante" src="${url}">`;
+    if (previa) previa.innerHTML = `<img alt="Prévia do comprovante" src="${url}">`;
+    return { tipo: 'image/jpeg', base64: url.split(',')[1] };
   } catch (e) {
-    if (f.size > 6 * 1024 * 1024) { mostrar($('#erroGasto'), 'Não consegui ler essa imagem. Tente outra foto.'); return; }
-    arquivo = { tipo: f.type || 'image/jpeg', base64: await paraBase64(f) };
-    $('#previa').innerHTML = `<p class="nome">Arquivo pronto: ${f.name.replace(/[<>&]/g, '')}</p>`;
+    if (f.size > 6 * 1024 * 1024) { mostrar(erro, 'Não consegui ler essa imagem. Tente outra foto.'); return null; }
+    if (previa) previa.innerHTML = `<p class="nome">Arquivo pronto: ${esc(f.name)}</p>`;
+    return { tipo: f.type || 'image/jpeg', base64: await paraBase64(f) };
   }
 }
 function paraBase64(f) { return new Promise((ok, err) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = err; r.readAsDataURL(f); }); }
 
-/* ---------- salvar ---------- */
+/* ---------- salvar gasto ---------- */
 $('#formGasto').onsubmit = async ev => {
   ev.preventDefault(); mostrar($('#erroGasto'), ''); mostrar($('#okGasto'), '');
-  const d = { valor: $('#valor').value.trim(), data: $('#data').value, fornecedor: $('#fornecedor').value.trim(),
-    descricao: $('#descricao').value.trim(), pagou: $('#pagou').value, forma: $('#forma').value,
-    secao: $('#secao').value, comprovante: tipoComp, arquivo };
+  const p = modo === PARCELADO;
+  const d = { modo, valor: $('#valor').value.trim(), data: $('#data').value, fornecedor: $('#fornecedor').value.trim(),
+    descricao: $('#descricao').value.trim(), pagou: $('#pagou').value, forma: p ? '' : $('#forma').value,
+    secao: $('#secao').value, comprovante: tipoComp, arquivo,
+    parcelas: p ? Math.floor(+$('#nParcelas').value) : 1, primeiroMes: p ? $('#primeiroMes').value : '' };
   const falta = [];
-  if (!(Number(d.valor.replace(/\./g, '').replace(',', '.')) > 0)) falta.push('valor');
+  if (!(num(d.valor) > 0)) falta.push('valor');
   if (!d.data) falta.push('data');
-  if (!d.pagou) falta.push('quem pagou');
-  if (!d.forma) falta.push('forma');
+  if (!d.pagou) falta.push(p ? 'titular do cartão' : 'quem pagou');
+  if (!p && !d.forma) falta.push('forma');
+  if (p && !(d.parcelas >= 1 && d.parcelas <= 24)) falta.push('parcelas (1 a 24)');
+  if (p && !d.primeiroMes) falta.push('mês da 1ª parcela');
   if (!d.secao) falta.push('seção');
   if (!/^Sem/.test(tipoComp) && !arquivo) falta.push('foto ou arquivo do comprovante (ou marque "Sem comprovante")');
   if (/^Sem/.test(tipoComp) && !d.descricao) falta.push('descrição');
   if (falta.length) { mostrar($('#erroGasto'), 'Falta: ' + falta.join(', ') + '.'); return; }
   const b = $('#salvar'); b.disabled = true; b.textContent = 'Salvando…';
   try {
-    const j = await chamar('lancar', { dados: d });
-    if (!j.ok) throw new Error(j.erro);
-    mostrar($('#okGasto'), `Salvo: ${brl(Number(d.valor.replace(/\./g, '').replace(',', '.')))} · ${d.pagou} · ${d.secao}`);
-    ['valor', 'fornecedor', 'descricao'].forEach(i => $('#' + i).value = '');
-    limparArquivo(); $('#valor').focus();
-  } catch (e) { mostrar($('#erroGasto'), e.message === 'Failed to fetch' ? 'Sem conexão. Nada foi salvo; tente de novo.' : e.message); }
+    const j = await chamar('lancar', { dados: d }); if (!j.ok) throw new Error(j.erro);
+    mostrar($('#okGasto'), p ? `Salvo: ${brl(num(d.valor))} em ${d.parcelas}x no cartão de ${d.pagou}. Quem pagar as parcelas, registre na aba Parcelas.`
+                             : `Salvo: ${brl(num(d.valor))} · ${d.pagou} · ${d.secao}`);
+    ['valor', 'fornecedor', 'descricao'].forEach(i => $('#' + i).value = ''); limparArquivo(); previaParcelas();
+  } catch (e) { mostrar($('#erroGasto'), erroRede(e)); }
   b.disabled = false; b.textContent = 'Salvar gasto';
 };
 
-/* ---------- lista e resumo ---------- */
+/* ---------- dados ---------- */
 async function carregar() {
-  try { const j = await chamar('listar'); if (j.ok) { itens = j.itens; desenhar(); } } catch (e) {}
+  try { const j = await chamar('listar'); if (j.ok) { dados = { itens: j.itens || [], parcelas: j.parcelas || [], pagamentos: j.pagamentos || [] }; desenhar(); } } catch (e) {}
 }
-$('#fSecao').onchange = desenhar; $('#fPagou').onchange = desenhar;
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-function dataBR(s) { const [a, m, d] = String(s).split('-'); return d ? `${d}/${m}/${a}` : s; }
-function desenhar() {
-  const fs = $('#fSecao').value, fp = $('#fPagou').value;
-  const vis = itens.filter(i => (!fs || i.secao === fs) && (!fp || i.pagou === fp));
+function pagosPorParcela() {
+  const m = {}; dados.pagamentos.filter(p => p.situacao === 'Ativo').forEach(p => (m[p.parcela] = m[p.parcela] || []).push(p)); return m;
+}
+function desenhar() { desenharLista(); desenharParcelas(); desenharResumo(); }
+
+/* ---------- parcelas ---------- */
+$('#mostrarQuitadas').onchange = desenharParcelas;
+function desenharParcelas() {
+  const pp = pagosPorParcela();
+  const ativas = dados.parcelas.filter(p => p.situacao !== 'Cancelada');
+  const grupos = {};
+  ativas.forEach(p => { const k = p.mes + '|' + p.titular; (grupos[k] = grupos[k] || []).push(p); });
+  const chaves = Object.keys(grupos).sort();
+  const html = chaves.map(k => {
+    const [mes, titular] = k.split('|'); const ps = grupos[k];
+    const total = ps.reduce((s, p) => s + p.valor, 0);
+    const pago = ps.reduce((s, p) => s + (pp[p.id] || []).reduce((t, x) => t + x.valor, 0), 0);
+    const aberto = cent(total - pago);
+    if (aberto <= 0.004 && !$('#mostrarQuitadas').checked) return '';
+    return `<div class="fatura"><div class="cab"><b>Fatura ${mesBR(mes)} · cartão de ${esc(titular)}</b><span>${aberto > 0.004 ? 'em aberto ' + brl(aberto) : 'quitada'}</span></div>
+      ${ps.map(p => { const pg = pp[p.id] || []; const falta = cent(p.valor - pg.reduce((t, x) => t + x.valor, 0));
+        return `<div class="parc ${falta <= 0.004 ? 'quitada' : ''}">
+          <div>${falta > 0.004 ? `<input type="checkbox" data-parc="${esc(p.id)}" data-falta="${falta}" data-rot="${esc(p.fornecedor || 'Sem fornecedor')} ${p.n}/${p.de}" checked>` : '✓'}</div>
+          <div><b>${esc(p.fornecedor || 'Sem fornecedor')}</b> · parcela ${p.n}/${p.de}<div class="meta">${esc(p.secao)}</div>
+            ${pg.map(x => `<div class="pg">Pago por ${esc(x.pagou)}: ${brl(x.valor)} em ${dataBR(x.data)}${x.link ? ` · <a href="${esc(x.link)}" target="_blank" rel="noopener">comprovante</a>` : ''}<button data-cancpg="${esc(x.id)}">desfazer</button></div>`).join('')}</div>
+          <div class="v">${brl(p.valor)}${falta > 0.004 && falta < p.valor ? `<div class="meta">falta ${brl(falta)}</div>` : ''}</div></div>`; }).join('')}
+      ${aberto > 0.004 ? `<div class="acoes"><button class="btn" type="button" data-pagar="${esc(k)}">Registrar pagamento das marcadas</button></div>` : ''}</div>`;
+  }).join('');
+  $('#faturas').innerHTML = html || '<p class="sub">Nenhuma parcela em aberto.</p>';
+  $('#faturas').querySelectorAll('[data-pagar]').forEach(b => b.onclick = () => abrirPagar(b.closest('.fatura')));
+  $('#faturas').querySelectorAll('[data-cancpg]').forEach(b => b.onclick = async () => {
+    if (!confirm('Desfazer este pagamento? Ele continua no histórico, mas sai das somas.')) return;
+    const j = await chamar('cancelarPagamento', { id: b.dataset.cancpg }); if (j.ok) carregar(); else alert(j.erro);
+  });
+}
+function abrirPagar(fatura) {
+  const marcadas = [...fatura.querySelectorAll('input[data-parc]:checked')];
+  mostrar($('#okPagar'), '');
+  if (!marcadas.length) { alert('Marque ao menos uma parcela.'); return; }
+  $('#pagarItens').innerHTML = marcadas.map(c => `<div class="pi"><span>${esc(c.dataset.rot)}</span>
+    <input inputmode="decimal" data-id="${esc(c.dataset.parc)}" data-max="${c.dataset.falta}" value="${(+c.dataset.falta).toFixed(2).replace('.', ',')}"></div>`).join('') +
+    `<p class="sub" style="margin:8px 0 0">Para dividir uma parcela entre sócios, diminua o valor aqui e registre o resto depois com o outro sócio.</p>`;
+  $('#pgData').value = hoje(); $('#pgPagou').value = ''; $('#pgObs').value = ''; $('#pgArquivo').value = ''; mostrar($('#erroPagar'), '');
+  $('#painelPagar').hidden = false; $('#faturas').hidden = true; $('#painelPagar').scrollIntoView();
+}
+$('#pgFechar').onclick = () => { $('#painelPagar').hidden = true; $('#faturas').hidden = false; };
+$('#pgSalvar').onclick = async () => {
+  mostrar($('#erroPagar'), '');
+  const itens = [...$('#pagarItens').querySelectorAll('input[data-id]')].map(i => ({ id: i.dataset.id, valor: num(i.value), max: +i.dataset.max }));
+  if (!$('#pgPagou').value) return mostrar($('#erroPagar'), 'Escolha quem pagou.');
+  if (!$('#pgData').value) return mostrar($('#erroPagar'), 'Informe a data.');
+  const ruim = itens.find(i => !(i.valor > 0) || i.valor > i.max + 0.005);
+  if (ruim) return mostrar($('#erroPagar'), `Valor inválido em uma parcela (máximo ${brl(ruim.max)}).`);
+  const b = $('#pgSalvar'); b.disabled = true; b.textContent = 'Salvando…';
+  try {
+    const arq = await prepararArquivo($('#pgArquivo').files[0], null, $('#erroPagar'));
+    const j = await chamar('pagarParcelas', { dados: { parcelas: itens.map(i => ({ id: i.id, valor: i.valor })),
+      pagou: $('#pgPagou').value, data: $('#pgData').value, obs: $('#pgObs').value, arquivo: arq } });
+    if (!j.ok) throw new Error(j.erro);
+    $('#painelPagar').hidden = true; $('#faturas').hidden = false;
+    mostrar($('#okPagar'), `Registrado: ${brl(itens.reduce((s, i) => s + i.valor, 0))} pagos por ${$('#pgPagou').value}.`);
+    await carregar();
+  } catch (e) { mostrar($('#erroPagar'), erroRede(e)); }
+  b.disabled = false; b.textContent = 'Salvar pagamento';
+};
+
+/* ---------- lista ---------- */
+$('#fSecao').onchange = desenharLista; $('#fPagou').onchange = desenharLista;
+function desenharLista() {
+  const fs = $('#fSecao').value, fp = $('#fPagou').value, pp = pagosPorParcela();
+  const vis = dados.itens.filter(i => (!fs || i.secao === fs) && (!fp || i.pagou === fp));
   const ativos = vis.filter(i => i.situacao === 'Ativo');
   $('#contagem').textContent = `${ativos.length} ativos · ${brl(ativos.reduce((s, i) => s + i.valor, 0))}`;
-  $('#lista').innerHTML = vis.map(i => `
-    <div class="item ${i.situacao === 'Ativo' ? '' : 'cancelado'}">
+  $('#lista').innerHTML = vis.map(i => {
+    const parc = i.modo === PARCELADO;
+    let prog = '';
+    if (parc) {
+      const ps = dados.parcelas.filter(p => p.gasto === i.id && p.situacao !== 'Cancelada');
+      const pago = ps.reduce((s, p) => s + (pp[p.id] || []).reduce((t, x) => t + x.valor, 0), 0);
+      prog = `<div class="meta">${i.parcelas}x no cartão de ${esc(i.pagou)}, desde ${mesBR(i.primeiroMes)} · pago ${brl(pago)} de ${brl(i.valor)}</div>`;
+    }
+    return `<div class="item ${i.situacao === 'Ativo' ? '' : 'cancelado'}">
       <div class="top"><strong>${esc(i.fornecedor || 'Sem fornecedor')}</strong><span class="v">${brl(i.valor)}</span></div>
-      <div class="meta">${dataBR(i.data)} · ${esc(i.pagou)} · ${esc(i.forma)}</div>
+      <div class="meta">${dataBR(i.data)} · ${parc ? 'Parcelado no cartão' : esc(i.pagou) + ' · ' + esc(i.forma)}</div>${prog}
       <div class="meta"><span class="tag">${esc(i.secao)}</span><span class="tag ${/^Sem/.test(i.comprovante) ? 'falta' : ''}">${/^Sem/.test(i.comprovante) ? 'Sem comprovante' : esc(i.comprovante)}</span></div>
       ${i.descricao ? `<div class="meta">${esc(i.descricao)}</div>` : ''}
       <div class="meta">${i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">Ver arquivo</a>` : ''}
         ${i.situacao === 'Ativo' ? `<button data-id="${esc(i.id)}">Cancelar</button>` : esc(i.situacao)} · lançado por ${esc(i.lancadoPor)}</div>
-    </div>`).join('') || '<p class="sub">Nenhum lançamento ainda.</p>';
+    </div>`; }).join('') || '<p class="sub">Nenhum lançamento ainda.</p>';
   $('#lista').querySelectorAll('button[data-id]').forEach(b => b.onclick = async () => {
-    if (!confirm('Cancelar este lançamento? Ele continua no histórico, mas sai das somas.')) return;
+    if (!confirm('Cancelar este gasto? Ele continua no histórico, mas sai das somas. Se for parcelado, as parcelas também saem.')) return;
     const j = await chamar('cancelar', { id: b.dataset.id }); if (j.ok) carregar(); else alert(j.erro);
   });
-  const todosAtivos = itens.filter(i => i.situacao === 'Ativo');
-  const soma = (campo, lista) => lista.map(k => [k, todosAtivos.filter(i => i[campo] === k).reduce((s, i) => s + i.valor, 0)]);
-  $('#totalGeral').textContent = brl(todosAtivos.reduce((s, i) => s + i.valor, 0));
-  const sem = todosAtivos.filter(i => /^Sem/.test(i.comprovante));
+  $('#fornecedoresAnteriores').innerHTML = [...new Set(dados.itens.map(i => i.fornecedor).filter(Boolean))].map(f => `<option value="${esc(f)}">`).join('');
+}
+
+/* ---------- resumo ---------- */
+function desenharResumo() {
+  const ativos = dados.itens.filter(i => i.situacao === 'Ativo');
+  const avista = ativos.filter(i => i.modo !== PARCELADO);
+  const pgs = dados.pagamentos.filter(p => p.situacao === 'Ativo');
+  $('#totalGeral').textContent = brl(ativos.reduce((s, i) => s + i.valor, 0));
+  const sem = ativos.filter(i => /^Sem/.test(i.comprovante));
   $('#semComprov').textContent = sem.length ? `${sem.length} sem comprovante, somando ${brl(sem.reduce((s, i) => s + i.valor, 0))}.` : '';
   const tab = l => l.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${brl(v)}</td></tr>`).join('');
-  $('#tPagou').innerHTML = tab(soma('pagou', cfg.pagadores));
-  $('#tSecao').innerHTML = tab(soma('secao', cfg.secoes).filter(([, v]) => v > 0)) || '<tr><td>Nada ainda.</td></tr>';
-  $('#fornecedoresAnteriores').innerHTML = [...new Set(itens.map(i => i.fornecedor).filter(Boolean))].map(f => `<option value="${esc(f)}">`).join('');
+  $('#tPagou').innerHTML = tab(cfg.pagadores.map(p => [p,
+    avista.filter(i => i.pagou === p).reduce((s, i) => s + i.valor, 0) + pgs.filter(x => x.pagou === p).reduce((s, x) => s + x.valor, 0)]));
+  const pp = pagosPorParcela();
+  const aberto = {};
+  dados.parcelas.filter(p => p.situacao !== 'Cancelada').forEach(p => {
+    const f = cent(p.valor - (pp[p.id] || []).reduce((t, x) => t + x.valor, 0)); if (f > 0.004) aberto[p.titular] = (aberto[p.titular] || 0) + f; });
+  $('#tAberto').innerHTML = tab(Object.entries(aberto)) || '<tr><td>Nada em aberto.</td></tr>';
+  $('#tSecao').innerHTML = tab(cfg.secoes.map(s => [s, ativos.filter(i => i.secao === s).reduce((t, i) => t + i.valor, 0)]).filter(([, v]) => v > 0)) || '<tr><td>Nada ainda.</td></tr>';
 }
 
 iniciar();
