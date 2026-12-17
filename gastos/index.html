@@ -421,9 +421,18 @@ function desenharCartoes() {
   $('#cartao').innerHTML = '<option value="">Escolha…</option>' + ativos.map(c => `<option value="${esc(c.id)}">${esc(c.nome)} · ${esc(c.titular)}</option>`).join('');
   $('#cartao').value = ativos.some(c => c.id === atual) ? atual : (ativos.length === 1 ? ativos[0].id : '');
   $('#semCartao').hidden = ativos.length > 0;
-  $('#listaCartoes').innerHTML = dados.cartoes.map(c => `<div class="cartao-linha"><span><b>${esc(c.nome)}</b> · ${esc(c.titular)}<br>
-    <span class="sub">fecha dia ${c.fechamento}, vence dia ${c.vencimento}${c.situacao === 'Inativo' ? ' · inativo' : ''}</span></span>
-    <button data-editar="${esc(c.id)}">editar</button></div>`).join('') || '<p class="sub">Nenhum cartão ainda.</p>';
+  const visiveis = dados.cartoes.filter(c => c.situacao !== 'Inativo' || dados.parcelas.some(p => p.cartao === c.id && p.situacao !== 'Cancelada'));
+  $('#listaCartoes').innerHTML = visiveis.map(c => `<div class="cartao-linha"><span><b>${esc(c.nome)}</b> · ${esc(c.titular)}<br>
+    <span class="sub">fecha dia ${c.fechamento}, vence dia ${c.vencimento}${c.situacao === 'Inativo' ? ' · removido da lista de lançamento' : ''}</span></span>
+    <span><button data-editar="${esc(c.id)}">editar</button> <button data-ativo="${esc(c.id)}">${c.situacao === 'Inativo' ? 'reativar' : 'remover'}</button></span></div>`).join('') || '<p class="sub">Nenhum cartão ainda.</p>';
+  $('#listaCartoes').querySelectorAll('[data-ativo]').forEach(b => b.onclick = async () => {
+    const c = dados.cartoes.find(x => x.id === b.dataset.ativo), inativar = c.situacao !== 'Inativo';
+    const usos = dados.parcelas.filter(p => p.cartao === c.id && p.situacao !== 'Cancelada').length;
+    if (inativar && !confirm(usos ? `Este cartão tem ${usos} parcela(s) lançada(s). Ele sai da lista de lançamento, mas as faturas continuam aparecendo. Remover?` : `Remover "${c.nome}"?`)) return;
+    b.disabled = true;
+    const j = await chamar('salvarCartao', { dados: { id: c.id, nome: c.nome, titular: c.titular, fechamento: c.fechamento, vencimento: c.vencimento, situacao: inativar ? 'Inativo' : 'Ativo' } });
+    if (j.ok) carregar(); else { alert(j.erro); b.disabled = false; }
+  });
   $('#listaCartoes').querySelectorAll('[data-editar]').forEach(b => b.onclick = () => {
     const c = dados.cartoes.find(x => x.id === b.dataset.editar);
     $('#cNome').value = c.nome; $('#cTitular').value = c.titular; $('#cFech').value = c.fechamento; $('#cVenc').value = c.vencimento;
@@ -435,7 +444,7 @@ $('#salvarCartao').onclick = async () => {
   mostrar($('#erroCartao'), '');
   const d = { id: $('#salvarCartao').dataset.id || '', nome: $('#cNome').value.trim(), titular: $('#cTitular').value, fechamento: $('#cFech').value, vencimento: $('#cVenc').value };
   if (!d.nome || !d.titular || !d.fechamento || !d.vencimento) return mostrar($('#erroCartao'), 'Preencha nome, titular, fechamento e vencimento.');
-  if (!d.id && dados.cartoes.some(c => c.nome.trim().toLowerCase() === d.nome.toLowerCase() && c.titular === d.titular))
+  if (!d.id && dados.cartoes.some(c => c.situacao !== 'Inativo' && c.nome.trim().toLowerCase() === d.nome.toLowerCase() && c.titular === d.titular))
     return mostrar($('#erroCartao'), 'Esse cartão já está cadastrado. Para mudar os dias, use "editar" na lista.');
   const b = $('#salvarCartao'); if (b.disabled) return; b.disabled = true; b.textContent = 'Salvando…';
   try {
