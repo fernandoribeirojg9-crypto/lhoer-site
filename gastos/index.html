@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#343C32">
+<title>L’Hoèr · Gastos</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{--offwhite:#F1EEE6;--areia:#D5C7B2;--mineral:#89877C;--verde:#343C32;--carvao:#292927;--madeira:#795D48;
+--serif:"Cormorant Garamond",Garamond,serif;--sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--offwhite);color:var(--carvao);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+header{background:var(--verde);color:var(--offwhite);padding:18px 20px calc(14px);display:flex;align-items:baseline;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.logo{font:500 28px/1 var(--serif);letter-spacing:-.01em}
+.logo small{font:400 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-left:10px;opacity:.85}
+header button{background:none;border:0;color:var(--offwhite);font:500 13px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:20px 20px 120px}
+h1{font:500 34px/1.05 var(--serif);margin:8px 0 4px}
+h2{font:500 26px/1.1 var(--serif);margin:28px 0 10px}
+.sub{color:var(--madeira);margin:0 0 18px;font-size:14px}
+label{display:block;font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--madeira);margin:16px 0 6px}
+input,select,textarea{width:100%;font:400 17px var(--sans);color:var(--carvao);background:#fff;border:1px solid var(--areia);border-radius:6px;padding:12px;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--madeira) 50%),linear-gradient(135deg,var(--madeira) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:32px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--verde);outline-offset:1px}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.valor input{font:600 26px var(--sans)}
+.opcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opcoes button{background:#fff;border:1px solid var(--areia);border-radius:6px;padding:12px 6px;font:500 14px/1.2 var(--sans);color:var(--carvao);cursor:pointer;min-height:64px}
+.opcoes button[aria-pressed=true]{background:var(--verde);color:var(--offwhite);border-color:var(--verde)}
+.btn{display:block;width:100%;background:var(--verde);color:var(--offwhite);border:0;border-radius:6px;padding:16px;font:600 16px var(--sans);letter-spacing:.02em;cursor:pointer;margin-top:22px}
+.btn.sec{background:transparent;color:var(--verde);border:1px solid var(--verde)}
+.btn:disabled{opacity:.55}
+.foto{margin-top:10px;border:1px dashed var(--areia);border-radius:6px;padding:14px;text-align:center;background:#fff}
+.foto img{max-height:220px;margin:8px auto 0;border-radius:4px}
+.foto .nome{font-size:14px;color:var(--madeira)}
+.aviso{padding:12px 14px;border-radius:6px;margin:14px 0;font-size:15px}
+.aviso.erro{background:#f3e3dc;color:#7a2e17;border:1px solid #d9b3a3}
+.aviso.ok{background:#e3e8df;color:var(--verde);border:1px solid #b9c4b2}
+nav.abas{display:flex;gap:0;border-bottom:1px solid var(--areia);margin:0 -20px 4px;padding:0 20px;background:var(--offwhite);position:sticky;top:62px;z-index:4}
+nav.abas button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:14px 4px;font:500 14px var(--sans);color:var(--madeira);cursor:pointer}
+nav.abas button[aria-selected=true]{color:var(--verde);border-bottom-color:var(--verde)}
+.total{font:600 30px var(--sans);color:var(--verde)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--areia)}td.n{text-align:right;font-weight:600;white-space:nowrap}
+.item{background:#fff;border:1px solid var(--areia);border-radius:6px;padding:12px 14px;margin:10px 0}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item .v{font-weight:600;font-size:18px;white-space:nowrap}
+.item .meta{font-size:13px;color:var(--madeira);margin-top:4px}
+.item.cancelado{opacity:.5}.item.cancelado .v{text-decoration:line-through}
+.item a,.item button{font:500 13px var(--sans);color:var(--verde)}
+.item button{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;margin-left:12px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--areia);border-radius:20px;padding:1px 8px;margin-right:6px;color:var(--madeira)}
+.tag.falta{border-color:#d9b3a3;color:#7a2e17}
+.filtro{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.entrar{max-width:380px;margin:12vh auto 0;text-align:center}
+.entrar .logo{color:var(--verde);font-size:48px}
+.entrar p{color:var(--madeira)}
+.assin{font:italic 400 17px var(--serif);color:var(--madeira);margin-top:40px}
+</style>
+</head>
+<body>
+
+<section id="telaEntrar" class="entrar" hidden>
+  <div class="logo">L’Hoèr</div>
+  <p>Área restrita · controle de gastos</p>
+  <form id="formEntrar">
+    <label for="codigo">Código de acesso</label>
+    <input id="codigo" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <div id="erroEntrar" class="aviso erro" hidden></div>
+  <p class="assin">Le temps est maintenant.</p>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="logo">L’Hoèr<small>Gastos</small></div>
+    <button id="sair" type="button">Sair (<span id="quem"></span>)</button>
+  </header>
+  <main>
+    <nav class="abas" role="tablist">
+      <button role="tab" data-aba="lancar" aria-selected="true">Lançar</button>
+      <button role="tab" data-aba="lista" aria-selected="false">Lançamentos</button>
+      <button role="tab" data-aba="resumo" aria-selected="false">Resumo</button>
+    </nav>
+
+    <!-- LANÇAR -->
+    <section id="aba-lancar">
+      <h1>Novo gasto</h1>
+      <p class="sub">Comece pelo comprovante. Se não houver, descreva o combinado.</p>
+
+      <form id="formGasto" novalidate>
+        <label>Comprovante</label>
+        <div class="opcoes" id="tiposComprovante"></div>
+
+        <div id="blocoArquivo">
+          <div class="foto">
+            <input id="arquivo" type="file" accept="image/*,application/pdf" capture="environment" hidden>
+            <input id="arquivoGaleria" type="file" accept="image/*,application/pdf" hidden>
+            <div class="linha">
+              <button type="button" class="btn" style="margin:0" id="tirarFoto">Tirar foto</button>
+              <button type="button" class="btn sec" style="margin:0" id="escolherArquivo">Galeria ou PDF</button>
+            </div>
+            <div id="previa"></div>
+          </div>
+        </div>
+
+        <div class="linha">
+          <div class="valor"><label for="valor">Valor (R$)</label>
+            <input id="valor" inputmode="decimal" placeholder="0,00" required></div>
+          <div><label for="data">Data do pagamento</label>
+            <input id="data" type="date" required></div>
+        </div>
+
+        <label for="fornecedor">Fornecedor ou pessoa</label>
+        <input id="fornecedor" maxlength="120" placeholder="Ex.: Casa do Construtor, Sr. Antônio eletricista" list="fornecedoresAnteriores">
+        <datalist id="fornecedoresAnteriores"></datalist>
+
+        <label for="descricao">O que foi pago <span id="obrigDesc"></span></label>
+        <textarea id="descricao" maxlength="1000" placeholder="Ex.: 2 sacos de argamassa e rejunte da cozinha. Ou cole aqui a mensagem do WhatsApp."></textarea>
+
+        <label for="pagou">Quem pagou</label>
+        <select id="pagou" required></select>
+
+        <div class="linha">
+          <div><label for="forma">Forma</label><select id="forma" required></select></div>
+          <div><label for="secao">Entra em</label><select id="secao" required></select></div>
+        </div>
+
+        <div id="erroGasto" class="aviso erro" hidden></div>
+        <div id="okGasto" class="aviso ok" hidden></div>
+        <button class="btn" type="submit" id="salvar">Salvar gasto</button>
+      </form>
+    </section>
+
+    <!-- LISTA -->
+    <section id="aba-lista" hidden>
+      <h1>Lançamentos</h1>
+      <div class="filtro">
+        <select id="fSecao"><option value="">Todas as seções</option></select>
+        <select id="fPagou"><option value="">Todos os sócios</option></select>
+      </div>
+      <p class="sub" id="contagem" style="margin-top:12px"></p>
+      <div id="lista"></div>
+    </section>
+
+    <!-- RESUMO -->
+    <section id="aba-resumo" hidden>
+      <h1>Resumo</h1>
+      <p class="sub">Só lançamentos ativos. A planilha de teto é atualizada a partir daqui.</p>
+      <div class="total" id="totalGeral">R$ 0,00</div>
+      <p class="sub" id="semComprov"></p>
+      <h2>Por quem pagou</h2><table id="tPagou"></table>
+      <h2>Por seção</h2><table id="tSecao"></table>
+    </section>
+  </main>
+</div>
+
+<script>
+/* Cole aqui a URL do App da Web do Google Apps Script (termina em /exec). */
+const API = 'COLE-AQUI-A-URL-DO-APPS-SCRIPT';
+
+const $ = s => document.querySelector(s);
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+let cfg = null, itens = [], arquivo = null, tipoComp = '';
+
+async function chamar(acao, extra) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ acao, codigo: localStorage.getItem('lhoer_codigo') }, extra || {})) });
+  const j = await r.json();
+  if (!j.ok && /Código inválido/.test(j.erro)) { sair(); throw new Error(j.erro); }
+  return j;
+}
+function mostrar(el, txt) { el.textContent = txt; el.hidden = !txt; }
+function opcoes(sel, lista, vazio) {
+  sel.innerHTML = (vazio ? `<option value="">${vazio}</option>` : '') + lista.map(x => `<option>${x}</option>`).join('');
+}
+function hoje() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+
+/* ---------- entrar / sair ---------- */
+async function iniciar() {
+  if (!localStorage.getItem('lhoer_codigo')) { $('#telaEntrar').hidden = false; return; }
+  try {
+    const j = await chamar('entrar');
+    if (!j.ok) throw new Error(j.erro);
+    cfg = j; montar();
+  } catch (e) { $('#telaEntrar').hidden = false; mostrar($('#erroEntrar'), e.message === 'Failed to fetch' ? 'Sem conexão com o servidor.' : e.message); }
+}
+$('#formEntrar').onsubmit = async ev => {
+  ev.preventDefault(); localStorage.setItem('lhoer_codigo', $('#codigo').value.trim());
+  mostrar($('#erroEntrar'), ''); await iniciar();
+};
+function sair() { localStorage.removeItem('lhoer_codigo'); $('#app').hidden = true; $('#telaEntrar').hidden = false; }
+$('#sair').onclick = sair;
+
+function montar() {
+  $('#telaEntrar').hidden = true; $('#app').hidden = false; $('#quem').textContent = cfg.nome;
+  opcoes($('#pagou'), cfg.pagadores, 'Escolha…');
+  opcoes($('#forma'), cfg.formas, 'Escolha…');
+  opcoes($('#secao'), cfg.secoes, 'Escolha…');
+  opcoes($('#fSecao'), cfg.secoes, 'Todas as seções');
+  opcoes($('#fPagou'), cfg.pagadores, 'Todos os sócios');
+  const rot = ['Nota fiscal', 'Comprovante (Pix, cartão)', 'Sem comprovante'];
+  $('#tiposComprovante').innerHTML = cfg.comprovantes.map((c, i) =>
+    `<button type="button" data-v="${c}" aria-pressed="false">${rot[i] || c}</button>`).join('');
+  $('#tiposComprovante').querySelectorAll('button').forEach(b => b.onclick = () => escolherTipo(b.dataset.v));
+  escolherTipo(cfg.comprovantes[0]);
+  $('#data').value = hoje();
+  carregar();
+}
+function escolherTipo(v) {
+  tipoComp = v;
+  $('#tiposComprovante').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  const sem = /^Sem/.test(v);
+  $('#blocoArquivo').hidden = sem;
+  if (sem) limparArquivo();
+  $('#obrigDesc').textContent = sem ? '(obrigatório)' : '(opcional)';
+}
+
+/* ---------- abas ---------- */
+document.querySelectorAll('nav.abas button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav.abas button').forEach(x => x.setAttribute('aria-selected', x === b));
+  ['lancar', 'lista', 'resumo'].forEach(a => $('#aba-' + a).hidden = a !== b.dataset.aba);
+  if (b.dataset.aba !== 'lancar') carregar();
+  window.scrollTo(0, 0);
+});
+
+/* ---------- arquivo: reduz a foto antes de enviar ---------- */
+$('#tirarFoto').onclick = () => $('#arquivo').click();
+$('#escolherArquivo').onclick = () => $('#arquivoGaleria').click();
+$('#arquivo').onchange = e => lerArquivo(e.target.files[0]);
+$('#arquivoGaleria').onchange = e => lerArquivo(e.target.files[0]);
+function limparArquivo() { arquivo = null; $('#previa').innerHTML = ''; $('#arquivo').value = ''; $('#arquivoGaleria').value = ''; }
+async function lerArquivo(f) {
+  if (!f) return;
+  mostrar($('#erroGasto'), '');
+  if (f.type === 'application/pdf') {
+    if (f.size > 6 * 1024 * 1024) { mostrar($('#erroGasto'), 'PDF acima de 6 MB.'); return; }
+    arquivo = { tipo: f.type, base64: await paraBase64(f) };
+    $('#previa').innerHTML = `<p class="nome">PDF: ${f.name.replace(/[<>&]/g, '')}</p>`;
+    return;
+  }
+  try {
+    const img = await createImageBitmap(f);
+    const max = 1800, k = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', 0.82);
+    arquivo = { tipo: 'image/jpeg', base64: url.split(',')[1] };
+    $('#previa').innerHTML = `<img alt="Prévia do comprovante" src="${url}">`;
+  } catch (e) {
+    if (f.size > 6 * 1024 * 1024) { mostrar($('#erroGasto'), 'Não consegui ler essa imagem. Tente outra foto.'); return; }
+    arquivo = { tipo: f.type || 'image/jpeg', base64: await paraBase64(f) };
+    $('#previa').innerHTML = `<p class="nome">Arquivo pronto: ${f.name.replace(/[<>&]/g, '')}</p>`;
+  }
+}
+function paraBase64(f) { return new Promise((ok, err) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = err; r.readAsDataURL(f); }); }
+
+/* ---------- salvar ---------- */
+$('#formGasto').onsubmit = async ev => {
+  ev.preventDefault(); mostrar($('#erroGasto'), ''); mostrar($('#okGasto'), '');
+  const d = { valor: $('#valor').value.trim(), data: $('#data').value, fornecedor: $('#fornecedor').value.trim(),
+    descricao: $('#descricao').value.trim(), pagou: $('#pagou').value, forma: $('#forma').value,
+    secao: $('#secao').value, comprovante: tipoComp, arquivo };
+  const falta = [];
+  if (!(Number(d.valor.replace(/\./g, '').replace(',', '.')) > 0)) falta.push('valor');
+  if (!d.data) falta.push('data');
+  if (!d.pagou) falta.push('quem pagou');
+  if (!d.forma) falta.push('forma');
+  if (!d.secao) falta.push('seção');
+  if (!/^Sem/.test(tipoComp) && !arquivo) falta.push('foto ou arquivo do comprovante (ou marque "Sem comprovante")');
+  if (/^Sem/.test(tipoComp) && !d.descricao) falta.push('descrição');
+  if (falta.length) { mostrar($('#erroGasto'), 'Falta: ' + falta.join(', ') + '.'); return; }
+  const b = $('#salvar'); b.disabled = true; b.textContent = 'Salvando…';
+  try {
+    const j = await chamar('lancar', { dados: d });
+    if (!j.ok) throw new Error(j.erro);
+    mostrar($('#okGasto'), `Salvo: ${brl(Number(d.valor.replace(/\./g, '').replace(',', '.')))} · ${d.pagou} · ${d.secao}`);
+    ['valor', 'fornecedor', 'descricao'].forEach(i => $('#' + i).value = '');
+    limparArquivo(); $('#valor').focus();
+  } catch (e) { mostrar($('#erroGasto'), e.message === 'Failed to fetch' ? 'Sem conexão. Nada foi salvo; tente de novo.' : e.message); }
+  b.disabled = false; b.textContent = 'Salvar gasto';
+};
+
+/* ---------- lista e resumo ---------- */
+async function carregar() {
+  try { const j = await chamar('listar'); if (j.ok) { itens = j.itens; desenhar(); } } catch (e) {}
+}
+$('#fSecao').onchange = desenhar; $('#fPagou').onchange = desenhar;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function dataBR(s) { const [a, m, d] = String(s).split('-'); return d ? `${d}/${m}/${a}` : s; }
+function desenhar() {
+  const fs = $('#fSecao').value, fp = $('#fPagou').value;
+  const vis = itens.filter(i => (!fs || i.secao === fs) && (!fp || i.pagou === fp));
+  const ativos = vis.filter(i => i.situacao === 'Ativo');
+  $('#contagem').textContent = `${ativos.length} ativos · ${brl(ativos.reduce((s, i) => s + i.valor, 0))}`;
+  $('#lista').innerHTML = vis.map(i => `
+    <div class="item ${i.situacao === 'Ativo' ? '' : 'cancelado'}">
+      <div class="top"><strong>${esc(i.fornecedor || 'Sem fornecedor')}</strong><span class="v">${brl(i.valor)}</span></div>
+      <div class="meta">${dataBR(i.data)} · ${esc(i.pagou)} · ${esc(i.forma)}</div>
+      <div class="meta"><span class="tag">${esc(i.secao)}</span><span class="tag ${/^Sem/.test(i.comprovante) ? 'falta' : ''}">${/^Sem/.test(i.comprovante) ? 'Sem comprovante' : esc(i.comprovante)}</span></div>
+      ${i.descricao ? `<div class="meta">${esc(i.descricao)}</div>` : ''}
+      <div class="meta">${i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">Ver arquivo</a>` : ''}
+        ${i.situacao === 'Ativo' ? `<button data-id="${esc(i.id)}">Cancelar</button>` : esc(i.situacao)} · lançado por ${esc(i.lancadoPor)}</div>
+    </div>`).join('') || '<p class="sub">Nenhum lançamento ainda.</p>';
+  $('#lista').querySelectorAll('button[data-id]').forEach(b => b.onclick = async () => {
+    if (!confirm('Cancelar este lançamento? Ele continua no histórico, mas sai das somas.')) return;
+    const j = await chamar('cancelar', { id: b.dataset.id }); if (j.ok) carregar(); else alert(j.erro);
+  });
+  const todosAtivos = itens.filter(i => i.situacao === 'Ativo');
+  const soma = (campo, lista) => lista.map(k => [k, todosAtivos.filter(i => i[campo] === k).reduce((s, i) => s + i.valor, 0)]);
+  $('#totalGeral').textContent = brl(todosAtivos.reduce((s, i) => s + i.valor, 0));
+  const sem = todosAtivos.filter(i => /^Sem/.test(i.comprovante));
+  $('#semComprov').textContent = sem.length ? `${sem.length} sem comprovante, somando ${brl(sem.reduce((s, i) => s + i.valor, 0))}.` : '';
+  const tab = l => l.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${brl(v)}</td></tr>`).join('');
+  $('#tPagou').innerHTML = tab(soma('pagou', cfg.pagadores));
+  $('#tSecao').innerHTML = tab(soma('secao', cfg.secoes).filter(([, v]) => v > 0)) || '<tr><td>Nada ainda.</td></tr>';
+  $('#fornecedoresAnteriores').innerHTML = [...new Set(itens.map(i => i.fornecedor).filter(Boolean))].map(f => `<option value="${esc(f)}">`).join('');
+}
+
+iniciar();
+</script>
+</body>
+</html>
