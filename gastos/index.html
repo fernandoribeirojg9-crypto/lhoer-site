@@ -224,7 +224,8 @@ details.painel summary{cursor:pointer;font:600 15px var(--sans);color:var(--verd
         <select id="fSecao"><option value="">Todas as seções</option></select>
         <select id="fPagou"><option value="">Todos os sócios</option></select>
       </div>
-      <p class="sub" id="contagem" style="margin-top:12px"></p>
+      <label class="check" style="margin-top:12px"><input type="checkbox" id="mostrarCancelados"> Mostrar cancelados</label>
+      <p class="sub" id="contagem" style="margin-top:8px"></p>
       <div id="lista"></div>
     </section>
 
@@ -519,10 +520,10 @@ async function salvarPagamento(chave, fm) {
 }
 
 /* ---------- lista ---------- */
-$('#fSecao').onchange = desenharLista; $('#fPagou').onchange = desenharLista;
+$('#fSecao').onchange = desenharLista; $('#fPagou').onchange = desenharLista; $('#mostrarCancelados').onchange = desenharLista;
 function desenharLista() {
   const fs = $('#fSecao').value, fp = $('#fPagou').value;
-  const vis = dados.itens.filter(i => (!fs || i.secao === fs) && (!fp || i.pagou === fp));
+  const vis = dados.itens.filter(i => (!fs || i.secao === fs) && (!fp || i.pagou === fp) && (i.situacao === 'Ativo' || $('#mostrarCancelados').checked));
   const ativos = vis.filter(i => i.situacao === 'Ativo');
   $('#contagem').textContent = `${ativos.length} ativos · ${brl(ativos.reduce((s, i) => s + i.valor, 0))}`;
   $('#lista').innerHTML = vis.map(i => {
