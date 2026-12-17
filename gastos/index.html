@@ -398,7 +398,7 @@ $('#formGasto').onsubmit = async ev => {
   if (!/^Sem/.test(tipoComp) && !arquivo) falta.push('foto ou arquivo do comprovante (ou marque "Sem comprovante")');
   if (/^Sem/.test(tipoComp) && !d.descricao) falta.push('descrição');
   if (falta.length) { mostrar($('#erroGasto'), 'Falta: ' + falta.join(', ') + '.'); return; }
-  const b = $('#salvar'); b.disabled = true; b.textContent = 'Salvando…';
+  const b = $('#salvar'); if (b.disabled) return; b.disabled = true; b.textContent = 'Salvando…';
   try {
     const j = await chamar('lancar', { dados: d }); if (!j.ok) throw new Error(j.erro);
     mostrar($('#okGasto'), c ? `Salvo: ${brl(num(d.valor))} no ${cartaoSel().nome}${d.parcelas > 1 ? ` em ${d.parcelas}x` : ''}. Quem pagar a fatura, registre na aba Faturas.`
@@ -435,11 +435,15 @@ $('#salvarCartao').onclick = async () => {
   mostrar($('#erroCartao'), '');
   const d = { id: $('#salvarCartao').dataset.id || '', nome: $('#cNome').value.trim(), titular: $('#cTitular').value, fechamento: $('#cFech').value, vencimento: $('#cVenc').value };
   if (!d.nome || !d.titular || !d.fechamento || !d.vencimento) return mostrar($('#erroCartao'), 'Preencha nome, titular, fechamento e vencimento.');
+  if (!d.id && dados.cartoes.some(c => c.nome.trim().toLowerCase() === d.nome.toLowerCase() && c.titular === d.titular))
+    return mostrar($('#erroCartao'), 'Esse cartão já está cadastrado. Para mudar os dias, use "editar" na lista.');
+  const b = $('#salvarCartao'); if (b.disabled) return; b.disabled = true; b.textContent = 'Salvando…';
   try {
     const j = await chamar('salvarCartao', { dados: d }); if (!j.ok) throw new Error(j.erro);
-    ['cNome', 'cFech', 'cVenc'].forEach(i => $('#' + i).value = ''); $('#cTitular').value = ''; delete $('#salvarCartao').dataset.id;
+    ['cNome', 'cFech', 'cVenc'].forEach(i => $('#' + i).value = ''); $('#cTitular').value = ''; delete b.dataset.id;
     $('#novoCartao').open = false; await carregar();
   } catch (e) { mostrar($('#erroCartao'), erroRede(e)); }
+  b.disabled = false; b.textContent = 'Salvar cartão';
 };
 
 /* ---------- faturas ---------- */
@@ -495,7 +499,7 @@ async function salvarPagamento(chave, fm) {
   if (!(v > 0)) return mostrar(erro, 'Valor inválido.');
   if (v > f.falta + 0.005) return mostrar(erro, `Falta só ${brl(f.falta)} nesta fatura.`);
   if (!g('data').value) return mostrar(erro, 'Informe a data.');
-  const b = fm.querySelector('[data-salvar]'); b.disabled = true; b.textContent = 'Salvando…';
+  const b = fm.querySelector('[data-salvar]'); if (b.disabled) return; b.disabled = true; b.textContent = 'Salvando…';
   try {
     const arq = await prepararArquivo(g('arquivo').files[0], null, erro);
     const j = await chamar('pagarFatura', { dados: { cartao, mes, pagou: g('pagou').value, valor: v, data: g('data').value, obs: g('obs').value, arquivo: arq } });
