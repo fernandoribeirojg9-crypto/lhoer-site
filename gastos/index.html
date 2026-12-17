@@ -322,7 +322,7 @@ function montar() {
   $('#data').value = hoje();
   if (cfg.leitura) {
     document.body.classList.add('leitura'); $('#avisoLeitura').hidden = false;
-    document.querySelector('nav.abas button[data-aba=lancar]').hidden = true; abrirAba('resumo');
+    document.querySelectorAll('nav.abas button').forEach(x => x.hidden = x.dataset.aba !== 'resumo'); abrirAba('resumo');
   } else carregar();
 }
 function escolherTipo(v) {
