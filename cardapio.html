@@ -4,14 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cardápio · L’Hoèr</title>
-  <meta name="description" content="Cardápio da L’Hoèr, café e gastronomia contemporânea em Atibaia.">
+  <meta name="description" content="Cardápio da L’Hoèr em Atibaia: cafés especiais com seis grãos e quatro extrações, matcha, sucos, clássicos da manhã, quiches, choux, folhados e tartes feitos na casa.">
   <link rel="canonical" href="https://lhoer.com.br/cardapio">
   <meta name="theme-color" content="#343C32">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="L’Hoèr">
+  <meta property="og:title" content="Cardápio · L’Hoèr">
+  <meta property="og:description" content="Cafés, pães, salgados e doces feitos na casa, em Atibaia.">
+  <meta property="og:url" content="https://lhoer.com.br/cardapio">
+  <meta property="og:image" content="https://lhoer.com.br/fachada.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .c-topo { padding: clamp(56px, 9vw, 112px) 0 24px; }
+    .c-topo h1 { font-size: clamp(56px, 9vw, 112px); line-height: .95; margin-bottom: 20px; }
+    .c-topo .texto { margin-bottom: 0; }
+    .c-aviso { margin-top: 16px; font-size: 15px; color: var(--madeira); }
+    .c-nav { position: sticky; top: 68px; z-index: 10; background: var(--offwhite); border-bottom: 1px solid var(--areia); }
+    .c-nav .wrap { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+    .c-nav a { flex: none; padding: 16px 0; text-decoration: none; font: 500 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--madeira); border-bottom: 2px solid transparent; }
+    .c-nav a:hover, .c-nav a.ativo { color: var(--verde); border-bottom-color: var(--verde); }
+    .c-cap { padding: clamp(48px, 7vw, 96px) 0 0; scroll-margin-top: 130px; }
+    .c-cap h2 { font-size: clamp(44px, 6vw, 72px); border-bottom: 1px solid var(--areia); padding-bottom: 16px; margin-bottom: 8px; }
+    .c-cols { columns: 2 360px; column-gap: clamp(32px, 6vw, 96px); }
+    .c-sec { break-inside: avoid; padding-top: 32px; }
+    .c-sec h3 { font-size: clamp(26px, 2.6vw, 32px); margin-bottom: 4px; }
+    .c-sub { font-size: 15px; color: var(--madeira); margin: 0 0 8px; font-style: italic; font-family: var(--serif); font-size: 18px; }
+    .c-lista { list-style: none; margin: 8px 0 0; padding: 0; }
+    .c-item { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(213,199,178,.6); }
+    .c-nome { display: block; font-weight: 500; }
+    .c-desc { display: block; font-size: 15px; color: var(--madeira); line-height: 1.45; }
+    .c-preco { flex: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .escolha p { margin: 8px 0 0; }
+    .grid-ext { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-ext li { background: #fff; border: 1px solid var(--areia); border-radius: 4px; padding: 14px 16px; }
+    .grid-ext b { display: block; font: 500 24px/1.1 var(--serif); color: var(--verde); }
+    .grid-ext span { display: block; font-size: 14px; color: var(--madeira); margin-top: 4px; line-height: 1.4; }
+    .nota-c { font-size: 15px; color: var(--madeira); }
+    .c-fim { padding: clamp(56px, 8vw, 96px) 0 clamp(64px, 10vw, 128px); }
+    .c-fim .info { font-size: 15px; color: var(--madeira); margin: 0 0 6px; }
+    .c-fim .sig { font: italic 400 24px var(--serif); color: var(--verde); margin-top: 24px; }
+    @media (max-width: 600px) { .grid-ext { grid-template-columns: 1fr; } }
+    @media print { .topo, .c-nav, .rodape { display: none; } .c-cap { break-before: page; } }
+  </style>
   <script src="config.js"></script>
 </head>
 <body>
@@ -28,18 +67,36 @@
     </div>
   </header>
 
-  <main class="pagina">
-    <div class="wrap">
+  <main>
+    <div class="c-topo"><div class="wrap">
       <p class="sobre">Cardápio</p>
-      <h1>A carta está quase pronta.</h1>
+      <h1>A carta</h1>
       <div class="texto">
-        <p data-fases="pre dia">Estamos finalizando os cafés, pães, salgados e doces da casa. A carta será publicada aqui na inauguração, em 1º de fevereiro.</p>
-        <p data-fases="aberto">Estamos finalizando a versão online da carta. Enquanto isso, ela está à sua espera na casa, de quarta a domingo, das 8h às 18h.</p>
+        <p>Cafés especiais em seis grãos e quatro extrações. Pães, salgados e doces feitos na casa, todos os dias. Nada é frito: tudo vai à chapa ou ao forno.</p>
       </div>
-      <div class="acoes">
-        <a class="btn btn-escuro" href="./#inauguracao" data-fases="pre">Participar da inauguração</a>
-        <a class="btn btn-escuro" href="./#visite" data-fases="dia aberto">Como chegar</a>
-        <a class="btn btn-linha" href="./">Voltar ao início</a>
+      <p class="c-aviso">Os preços serão publicados na inauguração.</p>
+    </div></div>
+    <nav class="c-nav" aria-label="Seções do cardápio"><div class="wrap"><a href="#cafes">Cafés</a><a href="#bebidas">Bebidas</a><a href="#salgados">Salgados</a><a href="#doces">Doces</a></div></nav>
+    <div class="wrap">
+      <section class="c-cap" id="cafes" aria-labelledby="t-cafes"><h2 id="t-cafes">Cafés</h2><div class="c-cols"><section class="c-sec"><h3>Escolha seu café</h3><p class="c-sub">Seis grãos, quatro extrações</p><div class="escolha">
+  <p>Escolha o grão, depois a extração. O barista indica a combinação que mais valoriza cada grão.</p>
+  <ul class="grid-ext">
+    <li><b>Espresso</b><span>Xícara de 80 ml, com um pouco de água com gás</span></li>
+    <li><b>V60</b><span>Filtrado, 250 ml</span></li>
+    <li><b>Prensa</b><span>Para dois, 500 ml, servida à mesa com timer</span></li>
+    <li><b>Moka</b><span>Preparada no fogo</span></li>
+  </ul>
+  <p class="nota-c">O grão da casa, de uma fazenda amiga, está em todo espresso e bebida com leite. Os outros cinco são uma seleção que muda com a estação.</p>
+</div></section><section class="c-sec"><h3>Clássicos</h3><p class="c-sub">Com o grão da casa</p><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Espresso duplo</span></div></li><li class="c-item"><div><span class="c-nome">Americano</span></div></li><li class="c-item"><div><span class="c-nome">Macchiato</span><span class="c-desc">Espresso com um toque de espuma</span></div></li><li class="c-item"><div><span class="c-nome">Cortado</span><span class="c-desc">Espresso e um pouco de leite vaporizado</span></div></li><li class="c-item"><div><span class="c-nome">Cappuccino</span></div></li><li class="c-item"><div><span class="c-nome">Latte</span></div></li><li class="c-item"><div><span class="c-nome">Flat white</span><span class="c-desc">Dose dupla, leite de espuma fina</span></div></li><li class="c-item"><div><span class="c-nome">Mocha</span><span class="c-desc">Espresso, chocolate 70% e leite</span></div></li><li class="c-item"><div><span class="c-nome">Affogato</span><span class="c-desc">Espresso sobre sorvete de creme</span></div></li></ul></section></div></section><section class="c-cap" id="bebidas" aria-labelledby="t-bebidas"><h2 id="t-bebidas">Bebidas</h2><div class="c-cols"><section class="c-sec"><h3>Gelados de café</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Cold brew</span><span class="c-desc">Extração a frio, 18 horas</span></div></li><li class="c-item"><div><span class="c-nome">Cold brew tônica</span><span class="c-desc">Com tônica e casca de laranja</span></div></li><li class="c-item"><div><span class="c-nome">Espresso tônica</span></div></li><li class="c-item"><div><span class="c-nome">Café crema</span><span class="c-desc">Batido, cremoso e gelado</span></div></li></ul></section><section class="c-sec"><h3>Iced latte</h3><p class="c-sub">Dose dupla, leite e gelo. Caldas da casa</p><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Clássico</span></div></li><li class="c-item"><div><span class="c-nome">Caramelo salgado</span></div></li><li class="c-item"><div><span class="c-nome">Chocolate</span></div></li><li class="c-item"><div><span class="c-nome">Morango</span></div></li><li class="c-item"><div><span class="c-nome">Baunilha</span></div></li><li class="c-item"><div><span class="c-nome">Doce de leite</span></div></li></ul></section><section class="c-sec"><h3>Matcha</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Matcha</span><span class="c-desc">Batido com água</span></div></li><li class="c-item"><div><span class="c-nome">Matcha latte</span></div></li><li class="c-item"><div><span class="c-nome">Matcha cappuccino</span></div></li><li class="c-item"><div><span class="c-nome">Iced matcha latte</span></div></li><li class="c-item"><div><span class="c-nome">Iced matcha morango</span><span class="c-desc">Calda de morango, leite e matcha</span></div></li></ul></section><section class="c-sec"><h3>Sucos</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Detox</span><span class="c-desc">Laranja, cenoura e beterraba</span></div></li><li class="c-item"><div><span class="c-nome">Pitaya</span><span class="c-desc">Com água de coco</span></div></li><li class="c-item"><div><span class="c-nome">Verde</span><span class="c-desc">Kiwi, abacaxi, maçã e hortelã</span></div></li><li class="c-item"><div><span class="c-nome">Morango, maracujá ou abacaxi com hortelã</span><span class="c-desc">Com água de coco, mais 4</span></div></li></ul></section><section class="c-sec"><h3>Quentes</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Chocolate quente</span><span class="c-desc">Cacau 70%</span></div></li><li class="c-item"><div><span class="c-nome">Chás</span><span class="c-desc">Pergunte os sabores do dia</span></div></li></ul></section><section class="c-sec"><h3>Outras bebidas</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Refrigerantes</span><span class="c-desc">Lata</span></div></li><li class="c-item"><div><span class="c-nome">Água de coco</span></div></li><li class="c-item"><div><span class="c-nome">Água mineral sem gás</span><span class="c-desc">Garrafa</span></div></li><li class="c-item"><div><span class="c-nome">Água mineral com gás</span><span class="c-desc">Garrafa</span></div></li></ul></section><section class="c-sec"><h3>Adicionais</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Leite vegetal</span></div></li><li class="c-item"><div><span class="c-nome">Calda extra</span></div></li></ul></section></div></section><section class="c-cap" id="salgados" aria-labelledby="t-salgados"><h2 id="t-salgados">Salgados</h2><div class="c-cols"><section class="c-sec"><h3>Clássicos da manhã</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Pão com ovo</span><span class="c-desc">Pão francês na chapa e ovo</span></div></li><li class="c-item"><div><span class="c-nome">Pão com ovo e bacon</span><span class="c-desc">Brioche na chapa, ovo e bacon</span></div></li><li class="c-item"><div><span class="c-nome">Omelette tornade</span><span class="c-desc">Ovos em espiral, cebolinha</span></div></li><li class="c-item"><div><span class="c-nome">Queijo quente</span><span class="c-desc">Com molho de tomate fresco, azeite e manjericão, feito na casa</span></div></li><li class="c-item"><div><span class="c-nome">Croque monsieur</span><span class="c-desc">Presunto, gruyère e bechamel, gratinado</span></div></li><li class="c-item"><div><span class="c-nome">Croque madame</span><span class="c-desc">O monsieur com um ovo por cima</span></div></li></ul></section><section class="c-sec"><h3>Ciabatta</h3><p class="c-sub">Tostada na chapa</p><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Antepasto de berinjela</span><span class="c-desc">Com nozes, levemente adocicado com mel</span></div></li><li class="c-item"><div><span class="c-nome">Cottage e tomate cereja</span><span class="c-desc">Com azeite</span></div></li></ul></section><section class="c-sec"><h3>Pães na chapa</h3><p class="c-sub">Com manteiga ou requeijão. A geleia da casa muda com a estação</p><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Pão francês</span><span class="c-desc">Fermentação natural</span></div></li><li class="c-item"><div><span class="c-nome">Croissant</span><span class="c-desc">Aberto e tostado na chapa</span></div></li><li class="c-item"><div><span class="c-nome">Ciabatta</span></div></li><li class="c-item"><div><span class="c-nome">Brioche</span></div></li><li class="c-item"><div><span class="c-nome">Geleia da casa</span><span class="c-desc">Acrescente a qualquer pão</span></div></li></ul></section><section class="c-sec"><h3>Do forno</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Pão de queijo</span><span class="c-desc">Cinco unidades, saindo do forno</span></div></li><li class="c-item"><div><span class="c-nome">Croissant</span><span class="c-desc">Manteiga, assado na casa</span></div></li></ul></section><section class="c-sec"><h3>Quiches</h3><p class="c-sub">Individuais</p><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Lorraine</span><span class="c-desc">Bacon e gruyère</span></div></li><li class="c-item"><div><span class="c-nome">Brócolis</span><span class="c-desc">Com cebola caramelizada</span></div></li><li class="c-item"><div><span class="c-nome">Alho-poró</span><span class="c-desc">Gruyère e tomilho</span></div></li></ul></section><section class="c-sec"><h3>Frutas</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Prato de frutas</span><span class="c-desc">Mamão papaya ao meio, maçã, banana, melão e uvas sem caroço</span></div></li><li class="c-item"><div><span class="c-nome">Mamão papaya</span><span class="c-desc">Ao meio</span></div></li><li class="c-item"><div><span class="c-nome">Melão</span><span class="c-desc">Em fatias</span></div></li></ul></section></div></section><section class="c-cap" id="doces" aria-labelledby="t-doces"><h2 id="t-doces">Doces</h2><div class="c-cols"><section class="c-sec"><h3>Choux</h3><p class="c-sub">Feitos na casa, todo dia</p><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Éclair</span><span class="c-desc">Creme de chocolate e cobertura de chocolate</span></div></li><li class="c-item"><div><span class="c-nome">Choux à la crème</span><span class="c-desc">Creme de baunilha e açúcar de confeiteiro</span></div></li><li class="c-item"><div><span class="c-nome">Profiteroles</span><span class="c-desc">Sorvete de creme e calda morna de chocolate</span></div></li></ul></section><section class="c-sec"><h3>Folhados</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Pain au chocolat</span><span class="c-desc">Massa folhada amanteigada e chocolate</span></div></li><li class="c-item"><div><span class="c-nome">Croissant aux amandes</span><span class="c-desc">Creme de amêndoas e amêndoas laminadas</span></div></li><li class="c-item"><div><span class="c-nome">Mil-folhas</span><span class="c-desc">Creme de confeiteiro e geleia de morango</span></div></li><li class="c-item"><div><span class="c-nome">Palmier</span><span class="c-desc">Porção, caramelizados</span></div></li></ul></section><section class="c-sec"><h3>Tartes</h3><p class="c-sub">Individuais</p><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Tarte Tatin</span><span class="c-desc">Maçã, ou pêssego na estação. Servida morna</span></div></li><li class="c-item"><div><span class="c-nome">Tarte au citron</span><span class="c-desc">Creme de limão</span></div></li><li class="c-item"><div><span class="c-nome">Tarte de uvas</span><span class="c-desc">Creme de confeiteiro, uvas verdes e açúcar de confeiteiro</span></div></li></ul></section><section class="c-sec"><h3>Bolos</h3><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Bolo farofa</span><span class="c-desc">Amêndoas, fatia</span></div></li><li class="c-item"><div><span class="c-nome">Financier</span><span class="c-desc">Amêndoa e blueberry</span></div></li><li class="c-item"><div><span class="c-nome">Bolo de chocolate</span><span class="c-desc">Servido morno</span></div></li></ul></section><section class="c-sec"><h3>Da temporada</h3><p class="c-sub">Enquanto durar</p><ul class="c-lista"><li class="c-item"><div><span class="c-nome">Torta de caramelo escocês</span><span class="c-desc">A torta de caramelo da infância</span></div></li></ul></section></div></section>
+      <div class="c-fim">
+        <p class="info">Quarta a domingo, das 8h às 18h · Grãos para levar: consulte no balcão.</p>
+        <p class="info">Água da casa, filtrada e gelada, servida em jarra. Cortesia.</p>
+        <p class="info">Alguns preparos contêm glúten, leite, ovos e castanhas. Fale com a equipe sobre alergias.</p>
+        <p class="sig">Le temps est maintenant.</p>
+        <div class="acoes">
+          <a class="btn btn-escuro" href="./#inauguracao" data-fases="pre">Participar da inauguração</a>
+          <a class="btn btn-escuro" href="./#visite" data-fases="dia aberto">Como chegar</a>
+        </div>
       </div>
     </div>
   </main>
@@ -58,5 +115,17 @@
     </div>
   </footer>
   <script src="script.js"></script>
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.c-nav a');
+      var caps = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+      function marcar() {
+        var y = window.scrollY + 160, i = 0;
+        caps.forEach(function (c, k) { if (c && c.offsetTop <= y) i = k; });
+        links.forEach(function (a, k) { a.classList.toggle('ativo', k === i); });
+      }
+      window.addEventListener('scroll', marcar, { passive: true }); marcar();
+    })();
+  </script>
 </body>
 </html>
