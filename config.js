@@ -2,7 +2,7 @@
 window.LHOER = {
   // Dia da inauguração (ano-mês-dia). Até esse dia o site mostra o aviso
   // de inauguração e o formulário; no dia seguinte, tudo isso some sozinho.
-  inauguracao: '2027-02-01',
+  inauguracao: '2027-02-05',
 
   // URL do formulário de inscrições (Apps Script). Veja formulario/LEIA-ME.txt.
   inscricoesUrl: 'https://script.google.com/macros/s/AKfycbzS9vV7V3m7-D3x8zJTc85gnWBvDiGWImuLSnGsxeb5TkAti4dSxmoOflYLmysn1BB_NA/exec',
