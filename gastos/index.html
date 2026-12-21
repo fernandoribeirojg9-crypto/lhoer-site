@@ -119,7 +119,7 @@ details.sec summary span{font-size:13px;color:var(--madeira)}
 .barra i{display:block;height:100%;background:var(--verde)}
 .ti.estourou .barra i{background:#a8432a}
 .leitura-aviso{background:var(--areia);color:var(--carvao);font-size:13px;padding:8px 20px;text-align:center}
-.leitura [data-pagar],.leitura [data-cancpg],.leitura #lista button[data-id],.leitura #novoCartao,.leitura [data-editar],.leitura [data-ativo],.leitura .pagar-form{display:none!important}
+.leitura [data-pagar],.leitura [data-cancpg],.leitura #lista button[data-id],.leitura #novoCartao,.leitura [data-editar],.leitura [data-ativo],.leitura .pagar-form,.leitura #tetoTrocar{display:none!important}
 </style>
 </head>
 <body>
@@ -280,6 +280,7 @@ details.sec summary span{font-size:13px;color:var(--madeira)}
       <p class="sub">Necessário = teto de cada item (ou o gasto, se passou do teto) + gastos fora da lista + contingência + capital de giro.</p>
       <p class="sub" id="tetoFirme"></p>
       <p class="sub" id="tetoEstouro"></p>
+      <p class="sub" id="tetoTrocar"><a href="#" onclick="$('#corrTodos').checked=true;abrirAba('corrigir');return false">Trocar o item de um gasto</a></p>
       <label class="check"><input type="checkbox" id="soComGasto"> Só itens com gasto</label>
       <div id="tetoSecoes"></div>
     </section>
@@ -619,6 +620,7 @@ function desenharCorrigir() {
   const ativos = dados.itens.filter(i => i.situacao === 'Ativo');
   const fora = ativos.filter(i => !i.item || !ids.has(i.item));
   const b = $('#nCorrigir'); b.textContent = fora.length; b.hidden = !fora.length;
+  const tab = document.querySelector('nav.abas [data-aba=corrigir]'); if (!cfg.leitura) tab.hidden = !fora.length && tab.getAttribute('aria-selected') !== 'true';
   const vis = $('#corrTodos').checked ? ativos : fora;
   $('#corrContagem').textContent = fora.length ? `${fora.length} ${fora.length > 1 ? 'gastos fora' : 'gasto fora'} da lista · ${brl(fora.reduce((s, i) => s + i.valor, 0))}` : 'Todos os gastos estão ligados a um item do teto.';
   $('#corrLista').innerHTML = vis.map(i => `<div class="item corr">
