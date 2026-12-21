@@ -475,7 +475,7 @@ $('#formGasto').onsubmit = async ev => {
 
 /* ---------- dados ---------- */
 async function carregar() {
-  try { const j = await chamar('listar'); if (j.ok) { dados = { itens: j.itens || [], cartoes: j.cartoes || [], parcelas: j.parcelas || [], pagamentos: j.pagamentos || [], teto: j.teto || [], reservas: j.reservas || {} }; desenhar(); } } catch (e) {}
+  try { const j = await chamar('listar'); if (j.ok) { dados = { itens: (j.itens || []).map(i => Object.assign(i, { id: String(i.id), item: i.item ? String(i.item) : '' })), cartoes: j.cartoes || [], parcelas: j.parcelas || [], pagamentos: j.pagamentos || [], teto: j.teto || [], reservas: j.reservas || {} }; desenhar(); } } catch (e) {}
 }
 function desenhar() { desenharCartoes(); desenharFaturas(); desenharLista(); desenharResumo(); desenharItens(); desenharTeto(); desenharCorrigir(); }
 
@@ -635,7 +635,7 @@ function desenharCorrigir() {
     if (!item) { alert('Escolha um item antes de salvar.'); return; }
     bt.disabled = true; bt.textContent = 'Salvando…';
     try { const j = await chamar('definirItem', { id, item }); if (!j.ok) throw new Error(j.erro);
-      const g = dados.itens.find(x => x.id === id); g.item = item; g.secao = j.secao || g.secao; desenhar(); }
+      const g = dados.itens.find(x => String(x.id) === String(id)); if (g) { g.item = item; g.secao = j.secao || g.secao; } desenhar(); carregar(); }
     catch (e) { alert(erroRede(e)); bt.disabled = false; bt.textContent = 'Salvar'; }
   });
 }
