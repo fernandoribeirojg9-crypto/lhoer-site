@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /gastos/
+Disallow: /projeto/
 Sitemap: https://lhoer.com.br/sitemap.xml

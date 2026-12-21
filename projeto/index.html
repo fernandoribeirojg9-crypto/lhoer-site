@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#343C32">
+<title>L’Hoèr · Projeto</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{--offwhite:#F1EEE6;--areia:#D5C7B2;--mineral:#89877C;--verde:#343C32;--carvao:#292927;--madeira:#795D48;--neg:#7a2e17;
+--serif:"Cormorant Garamond",Garamond,serif;--sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--offwhite);color:var(--carvao);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+header{background:var(--verde);color:var(--offwhite);padding:18px 20px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.logo{font:500 28px/1 var(--serif);letter-spacing:-.01em}
+.logo small{font:400 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-left:10px;opacity:.85}
+header button{background:none;border:0;color:var(--offwhite);font:500 13px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:20px 20px 100px}
+h1{font:500 40px/1.05 var(--serif);margin:10px 0 4px}
+h2{font:500 28px/1.1 var(--serif);margin:36px 0 6px}
+h3{font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--madeira);margin:20px 0 8px}
+.sub{color:var(--madeira);margin:0 0 14px;font-size:14px}
+a{color:var(--verde)}
+.caixa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#fff;border:1px solid var(--areia);border-radius:6px;padding:12px 14px;margin:12px 0}
+.caixa div{font-size:12px;color:var(--madeira)}
+.caixa b{display:block;font:600 19px var(--sans);color:var(--carvao);margin-top:2px}
+.caixa .neg b{color:var(--neg)}
+.setor{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--areia);font-size:15px}
+.setor .n{text-align:right;white-space:nowrap;font-weight:600}
+.setor .meta{grid-column:1/-1;font-size:12px;color:var(--madeira)}
+.barra{grid-column:1/-1;height:5px;background:#e6dfd2;border-radius:3px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--verde)}
+.setor.estourou .n,.setor.estourou .meta b{color:var(--neg)}
+.setor.estourou .barra i{background:var(--neg)}
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.doc{display:block;background:#fff;border:1px solid var(--areia);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--carvao)}
+.doc:hover{border-color:var(--verde)}
+.doc b{display:block;font:500 20px/1.15 var(--serif);color:var(--verde)}
+.doc span{font-size:13px;color:var(--madeira)}
+.marcos{list-style:none;padding:0;margin:0}
+.marcos li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--areia);font-size:15px}
+.marcos li .d{font-weight:600;color:var(--verde)}
+.marcos li.passou{opacity:.45}
+.marcos li.proximo{background:#fff;border:1px solid var(--verde);border-radius:6px;padding:8px 10px;margin:4px 0}
+.contador{font:500 20px var(--serif);color:var(--madeira);margin:0}
+form{max-width:360px;margin:60px auto}
+label{display:block;font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--madeira);margin:16px 0 6px}
+input{width:100%;font:400 17px var(--sans);border:1px solid var(--areia);border-radius:6px;padding:12px;background:#fff}
+.btn{display:block;width:100%;background:var(--verde);color:var(--offwhite);border:0;border-radius:6px;padding:15px;font:600 16px var(--sans);cursor:pointer;margin-top:18px}
+.aviso{padding:12px 14px;border-radius:6px;margin:14px 0;font-size:15px;background:#f3e3dc;color:var(--neg);border:1px solid #d9b3a3}
+.assin{font:italic 400 18px var(--serif);color:var(--madeira);text-align:center;margin-top:30px}
+footer{font-size:12px;color:var(--madeira);margin-top:40px}
+@media (max-width:640px){.caixa{grid-template-columns:repeat(2,1fr)}.docs{grid-template-columns:1fr}h1{font-size:34px}}
+</style>
+</head>
+<body>
+
+<section id="telaEntrar" hidden>
+  <form id="formEntrar">
+    <div class="logo" style="color:var(--verde);font-size:40px;text-align:center">L’Hoèr</div>
+    <p class="sub" style="text-align:center">Projeto · área dos sócios</p>
+    <label for="codigo">Código de acesso</label>
+    <input id="codigo" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Entrar</button>
+    <div id="erroEntrar" class="aviso" hidden></div>
+    <p class="assin">Le temps est maintenant.</p>
+  </form>
+</section>
+
+<div id="app" hidden>
+<header>
+  <div class="logo">L’Hoèr<small>Projeto</small></div>
+  <button type="button" id="sair">Sair</button>
+</header>
+<main>
+  <h1>Tudo do projeto, num lugar só</h1>
+  <p class="contador" id="contador"></p>
+
+  <h2>Dinheiro</h2>
+  <p class="sub">Ao vivo, da planilha do controle de gastos. Comprado = o que foi lançado em <a href="../gastos/">Gastos</a>, inclusive parcelado.</p>
+  <div id="erroDinheiro" class="aviso" hidden></div>
+  <div class="caixa">
+    <div>Teto do investimento<b id="dTeto">…</b></div>
+    <div>Já comprado<b id="dReal">…</b></div>
+    <div>Necessário para abrir<b id="dNec">…</b></div>
+    <div id="dFaltaBox">Sócios: sobra (+) ou falta (−)<b id="dFalta">…</b></div>
+  </div>
+  <p class="sub" id="dNota"></p>
+  <div id="setores"></div>
+  <p class="sub" style="margin-top:10px"><a href="../gastos/">Abrir o controle de gastos</a> para lançar, ver faturas e o painel item por item.</p>
+
+  <h2>Próximos marcos</h2>
+  <ul class="marcos" id="marcos"></ul>
+
+  <h2>Documentos</h2>
+  <p class="sub">Abrem no Claude. Só quem recebeu acesso consegue ver; peça ao Fernando para compartilhar.</p>
+  <div id="docs"></div>
+
+  <footer>Página interna, fora dos buscadores. Os números só aparecem depois do código e vêm direto do Google, nunca ficam gravados no site.</footer>
+</main>
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbyR8hAoWl_vH0PzBZPm-LSN01YaAMshf2luPyqDMmLYmj3AZSzbyUuWlcqKcVMtZxyOdg/exec';
+const INAUGURACAO = '2027-02-05';
+const MARCOS = [
+  ['2026-12-22', 'Marceneiro fechado (balcão, bancada do café, caixa); anúncio da vaga de barista'],
+  ['2026-12-23', 'Móveis do salão e do deck encomendados'],
+  ['2026-12-28', 'Bancadas inox, duto da coifa, incêndio e elétrica contratados'],
+  ['2027-01-05', 'Equipamentos e louças comprados; começa a pintura'],
+  ['2027-01-08', 'Licenças protocoladas; barista e auxiliar contratados'],
+  ['2027-01-09', 'Fim da obra civil'],
+  ['2027-01-12', 'Utensílios comprados'],
+  ['2027-01-15', 'Tudo instalado'],
+  ['2027-01-17', 'Limpeza pós-obra'],
+  ['2027-01-18', 'Estoque seco; começa o treino da equipe'],
+  ['2027-01-22', 'Preços fechados (fichas técnicas); móveis entregues'],
+  ['2027-01-25', 'Cardápios impressos'],
+  ['2027-01-26', 'Estoque perecível'],
+  ['2027-01-27', 'Soft opening (até 31/01)'],
+  ['2027-02-01', 'Ajustes (até 04/02)'],
+  ['2027-02-05', 'Inauguração'],
+  ['2027-03-01', 'Fim da carência: primeiro aluguel']
+];
+const DOCS = [
+  ['Espaço e obra', [
+    ['Planta final', 'Versão de 21/12, com móveis e lugares', 'https://claude.ai/artifact/3GdRH7r375a4gNpYe4iWkU'],
+    ['Plano do espaço', 'Obra, tomadas, água, luz, praça, cozinha, salão', 'https://claude.ai/artifact/Eqn6hg6RxL4xAyDoZVX7Av'],
+    ['Planta de obra', 'Tarefas do pedreiro', 'https://claude.ai/artifact/VNJaHEEJFdiLNhKcin8szF'],
+    ['Maquete 3D', 'Navegável, com a iluminação', 'https://claude.ai/artifact/DEmbVWHzUzobRy1H9wSiMi']]],
+  ['Compras', [
+    ['Equipamentos grandes', 'Lista de compra com o espaço máximo', 'https://claude.ai/artifact/AN2gTJMyPeDaALBcAzMsSX'],
+    ['Louça do cardápio', 'Cada bebida e prato com a sua peça', 'https://claude.ai/artifact/3cKFn1q62WxmptnjfSRQME']]],
+  ['Cardápio e marca', [
+    ['Cardápio do cliente', 'Tira de 10,5 × 29,7 cm', 'https://claude.ai/artifact/VKzAC4FT1Vyred22ipy7aW'],
+    ['Protótipo do cardápio', 'Para os sócios aprovarem', 'https://claude.ai/artifact/9GV131dVUQ9nsTbGWGKgEj'],
+    ['Manual de marca', 'Identidade, aplicações, mobiliário', 'https://claude.ai/artifact/BwkKgsHiTqr5ges4UtxP9b'],
+    ['Cardápio no site', 'Versão pública, sem preços', '../cardapio.html']]],
+  ['Gestão', [
+    ['Relatório completo', 'Situação de tudo em 21/12', 'https://claude.ai/artifact/EZSJ3j1NwaWGx5tivZLA2C'],
+    ['Plano de execução', '54 tarefas até a inauguração', 'https://claude.ai/artifact/3j3DGEEMvR7Uwxy248oTF7'],
+    ['Controle de gastos', 'Lançar, faturas, painel teto × real', '../gastos/']]]
+];
+const $ = s => document.querySelector(s);
+const brl = v => (v < 0 ? '−' : '') + 'R$ ' + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const dia = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d); };
+
+async function chamar(acao) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ acao, codigo: localStorage.getItem('lhoer_codigo') }) });
+  return r.json();
+}
+async function iniciar() {
+  if (!localStorage.getItem('lhoer_codigo')) { $('#telaEntrar').hidden = false; return; }
+  let e;
+  try { e = await chamar('entrar'); } catch (x) { e = { ok: false, erro: 'Sem conexão com o Google. Tente de novo.' }; }
+  if (!e.ok) { localStorage.removeItem('lhoer_codigo'); $('#telaEntrar').hidden = false; $('#erroEntrar').textContent = e.erro || 'Código inválido.'; $('#erroEntrar').hidden = false; return; }
+  $('#telaEntrar').hidden = true; $('#app').hidden = false; $('#sair').textContent = `Sair (${e.nome})`;
+  desenharMarcos(); desenharDocs();
+  if ((e.versao || 1) < 5) { $('#erroDinheiro').textContent = 'O script do Google ainda não tem o teto (versão 5). Os números aparecem depois que ele for atualizado.'; $('#erroDinheiro').hidden = false; return; }
+  try { const j = await chamar('listar'); if (j.ok) desenharDinheiro(j); else throw new Error(j.erro); }
+  catch (x) { $('#erroDinheiro').textContent = 'Não consegui ler os números agora.'; $('#erroDinheiro').hidden = false; }
+}
+$('#formEntrar').onsubmit = ev => { ev.preventDefault(); localStorage.setItem('lhoer_codigo', $('#codigo').value.trim()); iniciar(); };
+$('#sair').onclick = () => { localStorage.removeItem('lhoer_codigo'); location.reload(); };
+
+function desenharDinheiro(j) {
+  const teto = j.teto || [], ativos = (j.itens || []).filter(i => i.situacao === 'Ativo'), rv = j.reservas || {};
+  const real = {}; ativos.filter(i => i.item).forEach(i => real[i.item] = (real[i.item] || 0) + i.valor);
+  const ids = new Set(teto.map(t => t.id));
+  const tT = teto.reduce((s, t) => s + t.teto, 0), tR = ativos.reduce((s, i) => s + i.valor, 0);
+  const proj = teto.reduce((s, t) => s + Math.max(t.teto, real[t.id] || 0), 0) + ativos.filter(i => !i.item || !ids.has(i.item)).reduce((s, i) => s + i.valor, 0);
+  const nec = proj + (rv['Contingência'] || 0) + (rv['Capital de giro'] || 0), disp = rv['Dinheiro disponível dos sócios'] || 0;
+  $('#dTeto').textContent = brl(tT); $('#dReal').textContent = brl(tR); $('#dNec').textContent = brl(nec); $('#dFalta').textContent = brl(disp - nec);
+  $('#dFaltaBox').classList.toggle('neg', disp - nec < 0);
+  const firme = teto.filter(t => t.base === 'firme').reduce((s, t) => s + t.teto, 0);
+  $('#dNota').textContent = `Necessário = teto (ou gasto, se passou) + contingência + capital de giro. Dinheiro dos sócios: ${brl(disp)}. Preço firme em ${Math.round(firme / (tT || 1) * 100)}% do teto; o resto é estimativa.`;
+  const secs = [...new Set(teto.map(t => t.secao).concat(ativos.map(i => i.secao)))].filter(Boolean).sort((a, b) => parseInt(a) - parseInt(b));
+  $('#setores').innerHTML = secs.map(sec => {
+    const st = teto.filter(t => t.secao === sec).reduce((s, t) => s + t.teto, 0), sr = ativos.filter(i => i.secao === sec).reduce((s, i) => s + i.valor, 0);
+    const resp = [...new Set(teto.filter(t => t.secao === sec).map(t => t.responsavel))].join(', ');
+    const pct = st ? Math.min(100, sr / st * 100) : 100, est = sr > st + 0.004;
+    return `<div class="setor ${est ? 'estourou' : ''}"><span>${esc(sec)}</span><span class="n">${brl(sr)} <span style="font-weight:400;color:var(--madeira)">de ${brl(st)}</span></span>
+      <div class="barra"><i style="width:${pct}%"></i></div><div class="meta">${esc(resp)} · ${est ? `<b>passou ${brl(sr - st)}</b>` : `disponível ${brl(st - sr)}`}</div></div>`;
+  }).join('');
+}
+function desenharMarcos() {
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const n = Math.round((dia(INAUGURACAO) - hoje) / 864e5);
+  $('#contador').textContent = n > 0 ? `Faltam ${n} dias para a inauguração, em 05/02/2027.` : n === 0 ? 'Hoje é a inauguração.' : 'Inaugurada em 05/02/2027.';
+  let achou = false;
+  $('#marcos').innerHTML = MARCOS.map(([d, t]) => {
+    const dd = dia(d), passou = dd < hoje, prox = !passou && !achou; if (prox) achou = true;
+    return `<li class="${passou ? 'passou' : prox ? 'proximo' : ''}"><span class="d">${dd.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span><span>${esc(t)}</span></li>`;
+  }).join('');
+}
+function desenharDocs() {
+  $('#docs').innerHTML = DOCS.map(([g, l]) => `<h3>${esc(g)}</h3><div class="docs">${l.map(([t, s, u]) =>
+    `<a class="doc" href="${esc(u)}" ${u.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}><b>${esc(t)}</b><span>${esc(s)}</span></a>`).join('')}</div>`).join('');
+}
+iniciar();
+</script>
+</body>
+</html>
