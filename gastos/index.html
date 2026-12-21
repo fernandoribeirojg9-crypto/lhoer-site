@@ -108,6 +108,11 @@ details.sec summary span{font-size:13px;color:var(--madeira)}
 .ti{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 14px;border-top:1px solid var(--areia);font-size:14px}
 .ti .meta{font-size:12px;color:var(--madeira)}
 .ti .n{text-align:right;white-space:nowrap}
+.badge{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:var(--madeira);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.corr select{width:100%;margin:8px 0}
+.corr .linha{display:flex;gap:10px;align-items:center}
+.corr .linha select{flex:1}
+.corr .ok{color:var(--verde);font-size:13px}
 .desc{font-size:12px;color:var(--carvao);opacity:.8;line-height:1.4;margin-top:3px}
 .ti.estourou{background:#fbf1ec}
 .barra{grid-column:1/3;height:4px;background:var(--offwhite);border-radius:2px;overflow:hidden}
@@ -129,7 +134,7 @@ details.sec summary span{font-size:13px;color:var(--madeira)}
   </form>
   <div id="erroEntrar" class="aviso erro" hidden></div>
   <p class="assin">Le temps est maintenant.</p>
-  <p class="sub" style="font-size:11px;margin-top:24px">versão da página: 21/12 · painel de teto por item, com o que entra em cada item da obra</p>
+  <p class="sub" style="font-size:11px;margin-top:24px">versão da página: 21/12 · aba Corrigir (script v6)</p>
 </section>
 
 <div id="app" hidden>
@@ -144,6 +149,7 @@ details.sec summary span{font-size:13px;color:var(--madeira)}
       <button role="tab" data-aba="faturas" aria-selected="false">Faturas</button>
       <button role="tab" data-aba="lista" aria-selected="false">Gastos</button>
       <button role="tab" data-aba="teto" aria-selected="false">Painel</button>
+      <button role="tab" data-aba="corrigir" aria-selected="false">Corrigir<span id="nCorrigir" class="badge" hidden></span></button>
       <button role="tab" data-aba="resumo" aria-selected="false">Resumo</button>
     </nav>
 
@@ -256,6 +262,15 @@ details.sec summary span{font-size:13px;color:var(--madeira)}
       <div id="lista"></div>
     </section>
 
+    <!-- CORRIGIR -->
+    <section id="aba-corrigir" hidden>
+      <h1>Corrigir itens</h1>
+      <p class="sub">Gastos que não estão ligados a nenhum item do teto. Escolha o item certo e toque em Salvar. A seção acompanha o item. Valor, data e quem pagou não mudam.</p>
+      <label class="check"><input type="checkbox" id="corrTodos"> Mostrar todos os gastos (para trocar um item que ficou errado)</label>
+      <p class="sub" id="corrContagem"></p>
+      <div id="corrLista"></div>
+    </section>
+
     <!-- TETO -->
     <section id="aba-teto" hidden>
       <h1>Painel: teto x real</h1>
@@ -291,7 +306,7 @@ details.sec summary span{font-size:13px;color:var(--madeira)}
 /* URL do App da Web do Google Apps Script (termina em /exec). */
 const API = 'https://script.google.com/macros/s/AKfycbyR8hAoWl_vH0PzBZPm-LSN01YaAMshf2luPyqDMmLYmj3AZSzbyUuWlcqKcVMtZxyOdg/exec';
 const CARTAO = 'Cartão de crédito';
-const VERSAO_SCRIPT = 5;
+const VERSAO_SCRIPT = 6;
 
 const $ = s => document.querySelector(s);
 const brl = v => (Math.round(v * 100) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -330,7 +345,7 @@ $('#sair').onclick = sair;
 
 function montar() {
   $('#telaEntrar').hidden = true; $('#app').hidden = false; $('#quem').textContent = cfg.nome;
-  if ((cfg.versao || 1) < VERSAO_SCRIPT) alert(`O script do Google está na versão ${cfg.versao || 1}; a página precisa da versão ${VERSAO_SCRIPT}. Lançar continua funcionando, mas o Painel do teto só aparece depois de atualizar o script.`);
+  if ((cfg.versao || 1) < VERSAO_SCRIPT) alert(`O script do Google está na versão ${cfg.versao || 1}; a página precisa da versão ${VERSAO_SCRIPT}. Lançar continua funcionando, mas a aba Corrigir só salva depois de atualizar o script.`);
   opcoes($('#pagou'), cfg.pagadores, 'Escolha…'); opcoes($('#cTitular'), cfg.pagadores, 'Escolha…');
   opcoes($('#forma'), cfg.formas, 'Escolha…'); opcoes($('#secao'), cfg.secoes, 'Escolha…');
   opcoes($('#fSecao'), cfg.secoes, 'Todas as seções'); opcoes($('#fPagou'), cfg.pagadores, 'Todos os sócios');
@@ -392,7 +407,7 @@ $('#irCartoes').onclick = ev => { ev.preventDefault(); abrirAba('faturas'); $('#
 document.querySelectorAll('nav.abas button').forEach(b => b.onclick = () => abrirAba(b.dataset.aba));
 function abrirAba(aba) {
   document.querySelectorAll('nav.abas button').forEach(x => x.setAttribute('aria-selected', x.dataset.aba === aba));
-  ['lancar', 'faturas', 'lista', 'teto', 'resumo'].forEach(a => $('#aba-' + a).hidden = a !== aba);
+  ['lancar', 'faturas', 'lista', 'teto', 'corrigir', 'resumo'].forEach(a => $('#aba-' + a).hidden = a !== aba);
   if (aba !== 'lancar') carregar();
   window.scrollTo(0, 0);
 }
@@ -462,7 +477,7 @@ $('#formGasto').onsubmit = async ev => {
 async function carregar() {
   try { const j = await chamar('listar'); if (j.ok) { dados = { itens: j.itens || [], cartoes: j.cartoes || [], parcelas: j.parcelas || [], pagamentos: j.pagamentos || [], teto: j.teto || [], reservas: j.reservas || {} }; desenhar(); } } catch (e) {}
 }
-function desenhar() { desenharCartoes(); desenharFaturas(); desenharLista(); desenharResumo(); desenharItens(); desenharTeto(); }
+function desenhar() { desenharCartoes(); desenharFaturas(); desenharLista(); desenharResumo(); desenharItens(); desenharTeto(); desenharCorrigir(); }
 
 /* ---------- cartões ---------- */
 function desenharCartoes() {
@@ -592,6 +607,39 @@ function desenharLista() {
   $('#fornecedoresAnteriores').innerHTML = [...new Set(dados.itens.map(i => i.fornecedor).filter(Boolean))].map(f => `<option value="${esc(f)}">`).join('');
 }
 
+/* ---------- corrigir item ---------- */
+$('#corrTodos').onchange = () => desenharCorrigir();
+function opcoesItem(sel) {
+  const sec = {}; dados.teto.forEach(t => (sec[t.secao] = sec[t.secao] || []).push(t));
+  return '<option value="">Escolha o item…</option>' + Object.keys(sec).map(k => `<optgroup label="${esc(k)}">${sec[k].map(t =>
+    `<option value="${esc(t.id)}"${t.id === sel ? ' selected' : ''}>${esc(t.item)}</option>`).join('')}</optgroup>`).join('');
+}
+function desenharCorrigir() {
+  const ids = new Set(dados.teto.map(t => t.id));
+  const ativos = dados.itens.filter(i => i.situacao === 'Ativo');
+  const fora = ativos.filter(i => !i.item || !ids.has(i.item));
+  const b = $('#nCorrigir'); b.textContent = fora.length; b.hidden = !fora.length;
+  const vis = $('#corrTodos').checked ? ativos : fora;
+  $('#corrContagem').textContent = fora.length ? `${fora.length} ${fora.length > 1 ? 'gastos fora' : 'gasto fora'} da lista · ${brl(fora.reduce((s, i) => s + i.valor, 0))}` : 'Todos os gastos estão ligados a um item do teto.';
+  $('#corrLista').innerHTML = vis.map(i => `<div class="item corr">
+      <div class="top"><strong>${esc(i.fornecedor || 'Sem fornecedor')}</strong><span class="v">${brl(i.valor)}</span></div>
+      <div class="meta">${dataBR(i.data)} · ${esc(i.secao)} · ${esc(i.pagou)}</div>
+      ${i.descricao ? `<div class="meta">${esc(i.descricao)}</div>` : ''}
+      <div class="linha"><select data-id="${esc(i.id)}">${opcoesItem(ids.has(i.item) ? i.item : '')}</select><button type="button" data-salvar="${esc(i.id)}">Salvar</button></div>
+      <div class="desc" data-desc="${esc(i.id)}"></div>
+    </div>`).join('');
+  $('#corrLista').querySelectorAll('select').forEach(sel => sel.onchange = () => {
+    const el = $(`[data-desc="${sel.dataset.id}"]`); el.textContent = DESC_ITEM[sel.value] ? 'O que entra: ' + DESC_ITEM[sel.value] : ''; });
+  $('#corrLista').querySelectorAll('button[data-salvar]').forEach(bt => bt.onclick = async () => {
+    const id = bt.dataset.salvar, item = $(`select[data-id="${id}"]`).value;
+    if (!item) { alert('Escolha um item antes de salvar.'); return; }
+    bt.disabled = true; bt.textContent = 'Salvando…';
+    try { const j = await chamar('definirItem', { id, item }); if (!j.ok) throw new Error(j.erro);
+      const g = dados.itens.find(x => x.id === id); g.item = item; g.secao = j.secao || g.secao; desenhar(); }
+    catch (e) { alert(erroRede(e)); bt.disabled = false; bt.textContent = 'Salvar'; }
+  });
+}
+
 /* ---------- resumo ---------- */
 function desenharResumo() {
   const ativos = dados.itens.filter(i => i.situacao === 'Ativo');
@@ -677,7 +725,7 @@ function desenharTeto() {
         <span class="n">${brl(r)}<div class="meta">de ${brl(t.teto)}</div></span>${r ? `<div class="barra"><i style="width:${pct}%"></i></div>` : ''}</div>`; }).join('');
     const foraTot = fora.reduce((s, i) => s + i.valor, 0);
     return `<details class="sec" ${est.some(t => t.secao === sec) ? 'open' : ''}><summary><b>${esc(sec)}</b><span class="n ${sr > st ? 'neg' : ''}">${brl(sr)} de ${brl(st)}</span></summary>
-      ${linhas}${foraTot ? `<div class="ti"><span>Gastos fora da lista<div class="meta">${fora.length} lançamento(s) sem item</div></span><span class="n">${brl(foraTot)}</span></div>` : ''}</details>`;
+      ${linhas}${foraTot ? `<div class="ti"><span>Gastos fora da lista<div class="meta">${fora.length} lançamento(s) sem item · <a href="#" onclick="abrirAba('corrigir');return false">corrigir</a></div></span><span class="n">${brl(foraTot)}</span></div>` : ''}</details>`;
   }).join('');
 }
 
